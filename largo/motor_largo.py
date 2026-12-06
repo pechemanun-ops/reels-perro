@@ -19,7 +19,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageEnhance
 W, H, FPS = 1920, 1080, 30
 F = "/usr/share/fonts/truetype/google-fonts/"
 def fnt(name, size):
-    for p in [F + name, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
+    aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes", name)
+    for p in [aqui, F + name, "/usr/share/fonts/truetype/dejavu/" + name, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
         if os.path.exists(p): return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 

@@ -1,0 +1,5 @@
+01_golden|golden
+02_pastor-aleman|pastor-aleman
+03_chihuahua|chihuahua
+04_border-collie|border-collie
+05_labrador|labrador

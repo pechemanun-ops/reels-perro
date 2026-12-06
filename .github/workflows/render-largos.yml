@@ -1,0 +1,56 @@
+name: Render videos largos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "largo/lote.txt"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matriz: ${{ steps.m.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          # cada linea: slug|carpeta1,carpeta2  (slug = nombre del guion sin .txt)
+          python3 -c "
+          import json
+          L=[l.strip().split('|') for l in open('largo/lote.txt') if l.strip() and not l.startswith('#')]
+          print('matriz='+json.dumps([{'slug':a,'fotos':b} for a,b in L]))" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.plan.outputs.matriz) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+          pip install -q kokoro-onnx soundfile pillow
+          bash motor/preparar_voz.sh
+      - name: Fotos
+        run: |
+          mkdir -p fotos/todo
+          for c in $(echo "${{ matrix.item.fotos }}" | tr ',' ' '); do
+            git clone -q --depth 1 -b "fotos-$c" "https://github.com/${{ github.repository }}" "fotos/$c"
+            for f in fotos/$c/*.jpg; do cp "$f" "fotos/todo/${c}_$(basename $f)"; done
+          done
+          ls fotos/todo | wc -l
+      - name: Voz y video
+        run: |
+          S="${{ matrix.item.slug }}"
+          python3 largo/motor_largo.py voz "largo/guiones/$S.txt"
+          python3 largo/motor_largo.py video "largo/guiones/$S.txt" fotos/todo "$S.mp4"
+      - name: Subir a la rama video-<slug>
+        run: |
+          S="${{ matrix.item.slug }}"
+          mkdir pub && mv "$S.mp4" pub/ && cd pub
+          git init -q -b tmp && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Video $S"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "tmp:refs/heads/video-$S"

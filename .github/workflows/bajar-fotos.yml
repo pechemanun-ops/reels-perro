@@ -21,11 +21,12 @@ jobs:
             [ -z "$TEMA" ] && continue
             python herramientas/bajar_fotos.py "$TEMA" "salida/$CARPETA" "$CUANTAS" "$BUSQ" || echo "fallo $TEMA"
           done < herramientas/pedido_fotos.txt
-      - name: Guardar en la rama fotos-dia (se reemplaza cada vez)
+      - name: Guardar cada raza en su propia rama fotos-<carpeta>
         run: |
-          cd salida
-          git init -q -b fotos-dia
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Fotos libres del lote"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-dia
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for d in salida/*/; do
+            n=$(basename "$d")
+            (cd "$d" && git init -q -b tmp && git add -A && git commit -q -m "Fotos libres $n" && \
+             git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tmp:refs/heads/fotos-$n)
+          done
