@@ -5,7 +5,8 @@ Corre cada sábado. Hace 21 Reels para la semana siguiente (lunes a domingo) y l
 ## Pasos
 1. Clona este repo. Copia `motor/` a una carpeta de trabajo (`~/serie`). Corre `python motor/verificar_candado.py`; si dice CANDADO ROTO, para y avisa.
 2. `bash preparar_voz.sh` (voz Kokoro em_alex).
-3. Elige 21 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. 2 o 3 temas por semana deben ser de entrenamiento con `cta="apapacho"`.
+3. ANTES de elegir temas, revisa en Metricool (getAnalyticsDataByMetrics, Instagram, últimos 14 días) qué Reels tuvieron más compartidos, guardados y alcance. Haz más temas del mismo tipo que los 3 mejores y menos del tipo de los 3 peores. Anota seguidores actuales.
+3b. Elige 21 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. 2 o 3 temas por semana deben ser de entrenamiento con `cta="apapacho"`.
 4. Reescribe solo la lista `VIDEOS` de `contenido.py` (mismo formato; ver SKILL en el chat original o el contenido actual). Agrega los slugs nuevos a `TEMA` y `EMOJIS` de `escenarios.py`.
 5. Revisa un cuadro por video: `python serie2.py N --prev` y mira `trabajo2/NN_slug/prev.png`.
 6. Renderiza en primer plano, 2 videos por llamada (timeout 600 s): `python serie2.py N` para N=0..20. Resultado en `final2/`. Verifica con ffprobe que audio y video duren igual.
@@ -17,4 +18,5 @@ Corre cada sábado. Hace 21 Reels para la semana siguiente (lunes a domingo) y l
    - firstCommentText "¿Qué dato de perros quieres que expliquemos mañana? 👇", autoPublish true, draft false, instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}, videoCoverMilliseconds 1500.
    - Confirma que la respuesta trae media en static.metricool.com. Si falla uno, reintenta una vez.
 9. Agrega los 21 slugs a `temas_usados.txt`, commit y push.
-10. Manda al usuario (español, breve) la tabla de la semana programada.
+9b. Si la cuenta ya tiene 500 seguidores o más, agrega en 1 de cada 3 textos: "🎁 Si te sirvió, mándanos un regalo en el Reel" (Regalos de Instagram se activan con 500 seguidores).
+10. Manda al usuario (español, breve) la tabla de la semana programada, los seguidores actuales, los 3 Reels con mejores resultados y cuánto falta para 500 (Regalos), 1.000 (Creator Marketplace) y 10.000 (Suscripciones).
