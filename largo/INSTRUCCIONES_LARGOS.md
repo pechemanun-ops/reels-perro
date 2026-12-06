@@ -44,7 +44,7 @@ Cierre: pregunta para comentarios + "suscríbete, cada día una raza diferente".
    - youtubeData: {title, type:"video", privacy:"public", madeForKids:false, isAiGeneratedContent:true,
      category:"PETS_ANIMALS", tags: 10–12 en español}
    - text (descripción): 2 líneas de gancho; "📲 Síguenos en Instagram para un dato nuevo de perros cada día:
-     https://www.instagram.com/todo_sobre_tu_perro123/"; capítulos del archivo _capitulos.txt; pregunta para comentarios;
+     https://www.instagram.com/todo_sobre_tu_perro123/"; capítulos del archivo _capitulos.txt (cada capítulo debe durar 10 s o más: en "mitos" deja solo las líneas MITO y quita las REALIDAD); pregunta para comentarios;
      "🔔 Suscríbete…"; "Fuentes: …" (las que usaste); "Narración con voz sintética."; "Fotos: Wikimedia Commons con
      licencias libres. Créditos: https://github.com/pechemanun-ops/reels-perro/blob/fotos-<carpeta>/creditos.csv";
      5–8 hashtags terminando en #todosobretuperro.
