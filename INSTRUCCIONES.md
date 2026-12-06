@@ -6,7 +6,7 @@ Corre cada sábado. Hace 21 Reels para la semana siguiente (lunes a domingo) y l
 1. Clona este repo. Copia `motor/` a una carpeta de trabajo (`~/serie`). Corre `python motor/verificar_candado.py`; si dice CANDADO ROTO, para y avisa.
 2. `bash preparar_voz.sh` (voz Kokoro em_alex).
 3. ANTES de elegir temas, revisa en Metricool (getAnalyticsDataByMetrics, Instagram, últimos 14 días) qué Reels tuvieron más compartidos, guardados y alcance. Haz más temas del mismo tipo que los 3 mejores y menos del tipo de los 3 peores. Anota seguidores actuales.
-3b. Elige 21 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. 2 o 3 temas por semana deben ser de entrenamiento con `cta="apapacho"`.
+3b. Elige 21 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. NO hagas temas de entrenamiento ni menciones Apapacho: todos con `cta="sigue"`.
 4. Reescribe solo la lista `VIDEOS` de `contenido.py` (mismo formato; ver SKILL en el chat original o el contenido actual). Agrega los slugs nuevos a `TEMA` y `EMOJIS` de `escenarios.py`.
 5. Revisa un cuadro por video: `python serie2.py N --prev` y mira `trabajo2/NN_slug/prev.png`.
 6. Renderiza en primer plano, 2 videos por llamada (timeout 600 s): `python serie2.py N` para N=0..20. Resultado en `final2/`. Verifica con ffprobe que audio y video duren igual.
@@ -14,7 +14,7 @@ Corre cada sábado. Hace 21 Reels para la semana siguiente (lunes a domingo) y l
 8. Programa cada uno con Metricool `createScheduledPost`:
    - blogId 8604389, media `https://raw.githubusercontent.com/pechemanun-ops/reels-perro/main/videos/AAAA-MM-DD/NN_slug.mp4`
    - Horario America/Mexico_City: 10:00, 12:00, 18:00 (viernes 10:00, 12:00, 17:00). Fecha con -06:00.
-   - text: gancho + pregunta + "📩 Envíaselo a…" + "💾 Guárdalo…" + CTA (síguenos o "Escríbenos por DM a Apapacho 🐾") + "📚 Fuente: …" + EXACTAMENTE 5 hashtags terminando en #todosobretuperro. Formato igual a `motor/publicaciones_semana1.json`.
+   - text: gancho + pregunta + "📩 Envíaselo a…" + "💾 Guárdalo…" + CTA "👉 Síguenos: un dato nuevo de perros cada día 🐾" (nunca Apapacho ni entrenamiento) + "📚 Fuente: …" + EXACTAMENTE 5 hashtags terminando en #todosobretuperro. Formato igual a `motor/publicaciones_semana1.json`.
    - firstCommentText "¿Qué dato de perros quieres que expliquemos mañana? 👇", autoPublish true, draft false, instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}, videoCoverMilliseconds 1500.
    - Confirma que la respuesta trae media en static.metricool.com. Si falla uno, reintenta una vez.
 9. Agrega los 21 slugs a `temas_usados.txt`, commit y push.
