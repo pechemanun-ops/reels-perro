@@ -233,3 +233,36 @@ VIDEOS += [
   caption="Los bigotes de tu perro no son de adorno ✂️🚫 Funcionan como un radar que lo ayuda a sentir lo que tiene cerca.",
   tags="#perros #saludcanina #datoscuriosos #perrosdeinstagram #todosobretuperro"),
 ]
+
+# Ganchos v2 (6 dic 2026): afirmación o contradicción + texto en pantalla desde el segundo 0
+HOOKS = {
+ "bano": ("Tu perro no te sigue al baño por chismoso. Esta es la razón.", "La razón real", "Por qué te sigue al baño"),
+ "olfato": ("Tu nariz no es nada comparada con la de tu perro.", "Nada comparado", "Su nariz es un superpoder"),
+ "cabeza": ("Cuando tu perro inclina la cabeza, no es solo por ternura.", "No es solo ternura", None),
+ "orejas": ("Las orejas de tu perro te están diciendo algo ahora mismo.", "Te están hablando", None),
+ "jadeo": ("Tu perro no suda como tú. Así es como se enfría.", "No suda como tú", "Así se enfría tu perro"),
+ "revolcarse": ("Lo bañas y a los cinco minutos se revuelca en algo apestoso. Tiene explicación.", "Tiene explicación", None),
+ "pasto": ("Si crees que tu perro come pasto porque está enfermo, mira esto.", "Mira esto", "¿Come pasto por enfermo?"),
+ "dormir": ("Si tu perro duerme medio día, no es flojera.", "No es flojera", "Medio día dormido"),
+ "lamer": ("Cuando tu perro te lame, no siempre es un beso.", "No siempre es beso", None),
+ "colores": ("Te dijeron que tu perro ve en blanco y negro. Es un mito.", "Es un mito", "No ve en blanco y negro"),
+ "panza": ("Que tu perro te enseñe la panza no siempre significa que quiere caricias.", "No siempre", None),
+ "calor": ("Esto puede salvarle la vida a tu perro: las señales del golpe de calor.", "Puede salvarlo", None),
+ "palabras": ("Tu perro entiende más palabras de las que crees.", "Más de las que crees", None),
+ "anios": ("Multiplicar por siete la edad de tu perro está mal.", "Está mal", "¿1 año = 7 años? No"),
+ "regano": ("Esa cara de culpa de tu perro no significa lo que crees.", "No es culpa", None),
+ "vueltas": ("Esa vueltita antes de dormir la heredó de sus ancestros salvajes.", "Herencia salvaje", None),
+ "sentarse": ("Enséñale a tu perro a sentarse en tres pasos, sin regaños.", "3 pasos", None),
+ "patear": ("Cuando tu perro patea el suelo después del baño, está dejando un mensaje.", "Es un mensaje", None),
+ "toxicos": ("Guarda esto: alimentos de tu cocina que pueden ser peligrosos para tu perro.", "Guárdalo", None),
+ "nariz": ("No hay dos perros con la misma nariz.", "Única", None),
+ "cola": ("Si tu perro persigue su cola muy seguido, pon atención.", "Pon atención", None),
+ "ojitos": ("Esos ojitos de tu perro no son casualidad: los lobos no pueden hacerlos.", "Los lobos no pueden", None),
+ "bostezo": ("Bosteza frente a tu perro y mira si te copia.", "Haz la prueba", None),
+ "bigotes": ("Si le cortan los bigotes a tu perro, pierde parte de su radar.", "Su radar", None),
+}
+for _v in VIDEOS:
+    if _v["slug"] in HOOKS:
+        _voz, _tarj, _tit = HOOKS[_v["slug"]]
+        _v["esc"][0] = (_voz, _tarj, _v["esc"][0][2])
+        if _tit: _v["titulo"] = _tit
