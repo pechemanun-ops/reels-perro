@@ -1,14 +1,6 @@
 name: Bajar fotos libres
 on:
   workflow_dispatch:
-    inputs:
-      tema:
-        description: "Categoria de Wikimedia Commons (en ingles)"
-        default: "Siberian Husky"
-      carpeta:
-        default: "fotos/husky"
-      cuantas:
-        default: "45"
   push:
     paths:
       - "herramientas/pedido_fotos.txt"
@@ -20,17 +12,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descargar
+        env:
+          ANCHO: "1600"
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python herramientas/bajar_fotos.py "${{ inputs.tema }}" "${{ inputs.carpeta }}" "${{ inputs.cuantas }}"
-          else
-            IFS='|' read -r TEMA CARPETA CUANTAS < herramientas/pedido_fotos.txt
-            python herramientas/bajar_fotos.py "$TEMA" "$CARPETA" "$CUANTAS"
-          fi
-      - name: Guardar en el repositorio
+          mkdir -p salida
+          # cada linea: Categoria de Commons|carpeta|cuantas|busqueda opcional
+          while IFS='|' read -r TEMA CARPETA CUANTAS BUSQ; do
+            [ -z "$TEMA" ] && continue
+            python herramientas/bajar_fotos.py "$TEMA" "salida/$CARPETA" "$CUANTAS" "$BUSQ" || echo "fallo $TEMA"
+          done < herramientas/pedido_fotos.txt
+      - name: Guardar en la rama fotos-dia (se reemplaza cada vez)
         run: |
+          cd salida
+          git init -q -b fotos-dia
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fotos
-          git commit -m "Fotos libres de Wikimedia Commons" || echo "sin cambios"
-          git push
+          git add -A && git commit -q -m "Fotos libres del lote"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-dia

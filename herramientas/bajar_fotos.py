@@ -4,6 +4,8 @@ Guarda NN.jpg y creditos.csv (archivo, autor, licencia, enlace)."""
 import csv, json, os, re, sys, time, urllib.parse, urllib.request
 
 tema, carpeta, cuantas = sys.argv[1], sys.argv[2], int(sys.argv[3])
+busqueda = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else tema
+ANCHO = os.environ.get("ANCHO", "1920")
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "reels-perro-bot/1.0 (https://github.com/pechemanun-ops/reels-perro)"}
 LIBRES = ("cc0", "cc by", "cc-by", "public domain", "pd")
@@ -19,12 +21,13 @@ def limpiar(html):
 def candidatos():
     vistos = set()
     consultas = [
-        dict(generator="categorymembers", gcmtitle="Category:" + tema, gcmtype="file", gcmlimit="200"),
-        dict(generator="search", gsrsearch=tema + " filetype:bitmap", gsrnamespace="6", gsrlimit="200"),
+        dict(generator="categorymembers", gcmtitle="Category:" + tema, gcmtype="file", gcmlimit="300"),
+        dict(generator="categorymembers", gcmtitle="Category:" + tema + "s", gcmtype="file", gcmlimit="300"),
+        dict(generator="search", gsrsearch=busqueda + " filetype:bitmap", gsrnamespace="6", gsrlimit="200"),
     ]
     for q in consultas:
         r = api(action="query", prop="imageinfo", iiprop="url|size|mime|extmetadata",
-                iiurlwidth="1920", **q)
+                iiurlwidth=ANCHO, **q)
         for pg in (r.get("query") or {}).get("pages", []):
             if pg["title"] in vistos or "imageinfo" not in pg: continue
             vistos.add(pg["title"]); yield pg

@@ -1,1 +1,5 @@
-Siberian Husky|fotos/husky|45
+Golden Retriever|golden|60|golden retriever dog
+German Shepherd|pastor-aleman|60|german shepherd dog
+Chihuahua (dog)|chihuahua|60|chihuahua dog
+Border Collie|border-collie|60|border collie dog
+Labrador Retriever|labrador|60|labrador retriever dog
