@@ -47,6 +47,12 @@ jobs:
           S="${{ matrix.item.slug }}"
           python3 largo/motor_largo.py voz "largo/guiones/$S.txt"
           python3 largo/motor_largo.py video "largo/guiones/$S.txt" fotos/todo "$S.mp4"
+          # GitHub no acepta archivos de mas de 100 MB: si pasa de 90 MB, se comprime otra vez
+          for crf in 27 30 33; do
+            [ $(stat -c%s "$S.mp4") -lt 94000000 ] && break
+            ffmpeg -v error -y -i "$S.mp4" -c:v libx264 -crf $crf -preset veryfast -pix_fmt yuv420p -c:a copy -movflags +faststart chico.mp4 && mv chico.mp4 "$S.mp4"
+          done
+          ls -la "$S.mp4"
       - name: Subir a la rama video-<slug>
         run: |
           S="${{ matrix.item.slug }}"
