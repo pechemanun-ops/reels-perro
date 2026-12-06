@@ -19,3 +19,6 @@ patear | Patea después del baño
 toxicos | Alimentos peligrosos
 nariz | Su nariz es única
 cola | Persigue su cola
+ojitos | Los ojitos de perrito
+bostezo | ¿Tu perro te copia el bostezo?
+bigotes | No le cortes los bigotes
