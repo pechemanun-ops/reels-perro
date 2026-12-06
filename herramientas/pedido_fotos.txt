@@ -1,5 +1,3 @@
-Golden Retriever|golden|60|golden retriever dog
-German Shepherd|pastor-aleman|60|german shepherd dog
-Chihuahua (dog)|chihuahua|60|chihuahua dog
-Border Collie|border-collie|60|border collie dog
-Labrador Retriever|labrador|60|labrador retriever dog
+Yellow Labrador Retrievers|labrador-a|40|yellow labrador retriever
+Black Labrador Retrievers|labrador-b|40|black labrador retriever
+Chocolate Labrador Retrievers|labrador-c|30|chocolate labrador retriever
