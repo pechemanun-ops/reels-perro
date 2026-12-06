@@ -7,7 +7,8 @@ Corre cada sábado. Hace 21 Reels para la semana siguiente (lunes a domingo) y l
 2. `bash preparar_voz.sh` (voz Kokoro em_alex).
 3. ANTES de elegir temas, revisa en Metricool (getAnalyticsDataByMetrics, Instagram, últimos 14 días) qué Reels tuvieron más compartidos, guardados y alcance. Haz más temas del mismo tipo que los 3 mejores y menos del tipo de los 3 peores. Anota seguidores actuales.
 3b. Elige 21 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. NO hagas temas de entrenamiento ni menciones Apapacho: todos con `cta="sigue"`.
-4. Reescribe solo la lista `VIDEOS` de `contenido.py` (mismo formato; ver SKILL en el chat original o el contenido actual). Agrega los slugs nuevos a `TEMA` y `EMOJIS` de `escenarios.py`.
+4. GANCHO (escena 1): nada de "¿Por qué tu perro…?". Usa una afirmación que contradiga una creencia, un dato concreto o un reto ("Bosteza frente a tu perro y mira si te copia"), verdadero según la fuente. La tarjeta de la escena 1 NO va vacía: 2-4 palabras fuertes. En la revisión de métricas usa IGRE30 (skip rate 3 s) e IGRE28: el gancho con menor skip rate es el modelo de la semana siguiente.
+4b. Reescribe solo la lista `VIDEOS` de `contenido.py` (mismo formato; ver SKILL en el chat original o el contenido actual). Agrega los slugs nuevos a `TEMA` y `EMOJIS` de `escenarios.py`.
 5. Revisa un cuadro por video: `python serie2.py N --prev` y mira `trabajo2/NN_slug/prev.png`.
 6. Renderiza en primer plano, 2 videos por llamada (timeout 600 s): `python serie2.py N` para N=0..20. Resultado en `final2/`. Verifica con ffprobe que audio y video duren igual.
 7. Copia los 21 mp4 a `videos/AAAA-MM-DD/` (fecha del lunes) en este repo, borra la carpeta de la semana anterior, commit y `git push`.
