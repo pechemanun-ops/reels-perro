@@ -50,7 +50,7 @@ jobs:
       - name: Subir a la rama video-<slug>
         run: |
           S="${{ matrix.item.slug }}"
-          mkdir pub && mv "$S.mp4" pub/ && cd pub
+          mkdir pub && mv "$S.mp4" "${S}_capitulos.txt" pub/ && cd pub
           git init -q -b tmp && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Video $S"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "tmp:refs/heads/video-$S"

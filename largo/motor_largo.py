@@ -161,11 +161,13 @@ def hacer_video(guion, carpeta, salida, prev=False):
         if sum(x["d"] for x in cur) >= E["bloque"]: bloques.append(cur); cur = []
     if cur: bloques.append(cur)
     if prev: bloques = bloques[:4]
-    partes, nf, ns = [], 0, 0
+    partes, nf, ns, caps_cap, t_total = [], 0, 0, [], 0.0
     zoom_amt, zoom_cada = E["zoom"]
     for b, bl in enumerate(bloques):
         D = sum(x["d"] for x in bl); n = round(D * FPS); base = f"{tmp}/b{b:03d}.png"
         es_tarjeta = bl[0]["tarjeta"] is not None
+        if es_tarjeta: caps_cap.append((t_total, " - ".join(bl[0]["tarjeta"])))
+        t_total += n / FPS
         if es_tarjeta:
             tarjeta(formato, bl[0]["tarjeta"], base); con_zoom = formato in ("datos", "historia")
         else:
@@ -217,6 +219,9 @@ def hacer_video(guion, carpeta, salida, prev=False):
         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
         "-shortest", salida + ".part.mp4"], check=True)
     os.replace(salida + ".part.mp4", salida)
+    with open(salida[:-4] + "_capitulos.txt", "w", encoding="utf-8") as fh:
+        if not caps_cap or caps_cap[0][0] > 0: fh.write("0:00 Introducción\n")
+        for t, txt in caps_cap: fh.write(f"{int(t//60)}:{int(t%60):02d} {txt}\n")
     print("listo", salida, f"{dur(salida)/60:.2f} min, {nf} fotos usadas de {len(fotos)}")
 
 if __name__ == "__main__":
