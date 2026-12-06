@@ -8,11 +8,11 @@ SUELO = 1095
 TEMA = {"bano": "casa", "olfato": "parque", "cabeza": "casa", "orejas": "parque", "jadeo": "parque", "revolcarse": "parque",
         "pasto": "parque", "dormir": "noche", "lamer": "casa", "colores": "parque", "panza": "casa", "calor": "parque",
         "palabras": "casa", "anios": "casa", "regano": "casa", "vueltas": "noche", "sentarse": "parque", "patear": "parque",
-        "toxicos": "casa", "nariz": "casa", "cola": "parque"}
+        "toxicos": "casa", "nariz": "casa", "cola": "parque", "ojitos": "casa", "bostezo": "noche", "bigotes": "parque", "lista": "parque", "suenos": "noche"}
 EMOJIS = {"bano": "🚽🐾❤️", "olfato": "👃🦴🌸", "cabeza": "❓🎾🧸", "orejas": "👂🐾❗", "jadeo": "🥵💧☀️", "revolcarse": "🌿🤢🐾",
           "pasto": "🌿🍃🐾", "dormir": "😴💤🌙", "lamer": "👅❤️🐾", "colores": "🎨🎾🌈", "panza": "🐾❤️✋", "calor": "🌡️🥵💧",
           "palabras": "💬🧠🎾", "anios": "🎂⏳🐶", "regano": "😔🦴❤️", "vueltas": "🌀🐺💤", "sentarse": "🦴⭐🐾", "patear": "🐾📩🌱",
-          "toxicos": "🍫🍇🧅", "nariz": "👃✨🐾", "cola": "🌀🎾😂"}
+          "toxicos": "🍫🍇🧅", "nariz": "👃✨🐾", "cola": "🌀🎾😂", "ojitos": "🥺❤️🐾", "bostezo": "🥱💤😴", "bigotes": "✂️🚫🐾", "lista": "🤯🐾❓", "suenos": "😴💭🌙"}
 
 import re
 def grupos(s): return re.findall(r".\ufe0f?", s)

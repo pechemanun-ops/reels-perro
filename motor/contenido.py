@@ -266,3 +266,25 @@ for _v in VIDEOS:
         _voz, _tarj, _tit = HOOKS[_v["slug"]]
         _v["esc"][0] = (_voz, _tarj, _v["esc"][0][2])
         if _tit: _v["titulo"] = _tit
+
+# Pruebas de formato (7-8 dic 2026)
+VIDEOS += [
+ dict(slug="lista", dia="Lunes", hora="20:00", fuente="AKC · PetMD · VCA", cta="sigue",
+  titulo="4 cosas que no sabías de tu perro",
+  esc=[("Cuatro cosas de tu perro que casi nadie sabe. Quédate hasta la tercera.", "Casi nadie sabe", OA),
+       ("Uno: suda por las almohadillas de las patas. Por eso a veces deja huellas húmedas.", "1. Suda por las patas", N),
+       ("Dos: sueña como tú. Si mueve las patas dormido, probablemente está soñando.", "2. Sueña", YAWN),
+       ("Tres: los cachorros nacen sin ver ni oír. Abren los ojos como a las dos semanas.", "3. Nacen sin ver ni oír", OA),
+       ("Cuatro: empiezan a oír como a las tres semanas. ¿Cuál no sabías? Comenta el número.", "4. Oyen a las 3 semanas", FELIZ)],
+  caption="4 cosas de tu perro que casi nadie sabe 🐶 ¿Cuál no sabías? Comenta el número 👇",
+  tags="#perros #datoscuriosos #sabiasque #perrosdeinstagram #todosobretuperro"),
+ dict(slug="suenos", dia="Martes", hora="20:00", fuente="AKC · VCA · PetMD", cta="sigue",
+  titulo="Lo que piensa tu perro cuando duerme",
+  esc=[("Soy tu perro, y no, no estoy loco cuando muevo las patas dormido.", "Habla tu perro", YAWN),
+       ("Unos veinte minutos después de dormirme, entro en el sueño profundo. Ahí es cuando sueño.", "Sueño profundo", YAWN),
+       ("Mis ojos se mueven bajo los párpados, como si viera algo. Tal vez te estoy persiguiendo a ti.", "Mis ojos se mueven", N),
+       ("Y si soy chiquito, sueño todavía más seguido que un perro grande.", "Los chiquitos sueñan más", FELIZ),
+       ("Así que no me despiertes de golpe, me puedo asustar. ¿Tu perro también sueña así?", "No me despiertes", FELIZ)],
+  caption="Lo que tu perro te diría si pudiera hablar mientras duerme 😴🐶",
+  tags="#perros #humorperruno #datoscuriosos #perrosdeinstagram #todosobretuperro"),
+]

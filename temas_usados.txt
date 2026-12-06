@@ -22,3 +22,5 @@ cola | Persigue su cola
 ojitos | Los ojitos de perrito
 bostezo | ¿Tu perro te copia el bostezo?
 bigotes | No le cortes los bigotes
+lista | 4 cosas que no sabías (formato lista)
+suenos | Lo que piensa tu perro cuando duerme (formato POV)
