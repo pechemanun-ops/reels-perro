@@ -1,32 +1,32 @@
 # Lote semanal automático — todo_sobre_tu_perro123
 
-Corre cada sábado. Hace 21 Reels para la semana siguiente (lunes a domingo) y los programa en Metricool.
+Corre cada sábado. Hace 35 Reels (5 diarios) para la semana siguiente (lunes a domingo) y los programa en Metricool.
 
 ## Pasos
 1. Clona este repo. Copia `motor/` a una carpeta de trabajo (`~/serie`). Corre `python motor/verificar_candado.py`; si dice CANDADO ROTO, para y avisa.
 2. `bash preparar_voz.sh` (voz Kokoro em_alex).
 3. ANTES de elegir temas, revisa en Metricool (getAnalyticsDataByMetrics, Instagram, últimos 14 días) qué Reels tuvieron más compartidos, guardados y alcance. Haz más temas del mismo tipo que los 3 mejores y menos del tipo de los 3 peores. Anota seguidores actuales.
-3b. Elige 21 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. NO hagas temas de entrenamiento ni menciones Apapacho: todos con `cta="sigue"`.
+3b. Elige 35 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. NO hagas temas de entrenamiento ni menciones Apapacho: todos con `cta="sigue"`.
 4. GANCHO (escena 1): nada de "¿Por qué tu perro…?". Usa una afirmación que contradiga una creencia, un dato concreto o un reto ("Bosteza frente a tu perro y mira si te copia"), verdadero según la fuente. La tarjeta de la escena 1 NO va vacía: 2-4 palabras fuertes. En la revisión de métricas usa IGRE30 (skip rate 3 s) e IGRE28: el gancho con menor skip rate es el modelo de la semana siguiente.
 4b. Reescribe solo la lista `VIDEOS` de `contenido.py` (mismo formato; ver SKILL en el chat original o el contenido actual). Agrega los slugs nuevos a `TEMA` y `EMOJIS` de `escenarios.py`.
 5. Revisa un cuadro por video: `python serie2.py N --prev` y mira `trabajo2/NN_slug/prev.png`.
-6. Renderiza en primer plano, 2 videos por llamada (timeout 600 s): `python serie2.py N` para N=0..20. Resultado en `final2/`. Verifica con ffprobe que audio y video duren igual.
-7. Copia los 21 mp4 a `videos/AAAA-MM-DD/` (fecha del lunes) en este repo, borra la carpeta de la semana anterior, commit y `git push`.
+6. Renderiza 3 en paralelo con xargs -P 3 en segundo plano (nohup) y revisa avance cada pocos minutos; ~35 videos tardan ~1 hora: `python serie2.py N` para N=0..20. Resultado en `final2/`. Verifica con ffprobe que audio y video duren igual.
+7. Copia los 35 mp4 a `videos/AAAA-MM-DD/` (fecha del lunes) en este repo, borra la carpeta de la semana anterior, commit y `git push`.
 8. Programa cada uno con Metricool `createScheduledPost`:
    - blogId 8604389, media `https://raw.githubusercontent.com/pechemanun-ops/reels-perro/main/videos/AAAA-MM-DD/NN_slug.mp4`
-   - Horario America/Mexico_City: 10:00, 12:00, 18:00 (viernes 10:00, 12:00, 17:00). Fecha con -06:00.
+   - Horario America/Mexico_City (horas con más actividad según Metricool): lunes a sábado 10:00, 11:00, 12:00, 17:00 y 18:00; domingo 10:00, 11:00, 12:00, 18:00 y 19:00. Fecha con -06:00. Antes de programar, confirma con getBestTimeToPostByNetwork y ajusta si cambió.
    - text: gancho + pregunta + "📩 Envíaselo a…" + "💾 Guárdalo…" + CTA "👉 Síguenos: un dato nuevo de perros cada día 🐾" (nunca Apapacho ni entrenamiento) + "📚 Fuente: …" + EXACTAMENTE 5 hashtags terminando en #todosobretuperro. Formato igual a `motor/publicaciones_semana1.json`.
    - firstCommentText "¿Qué dato de perros quieres que expliquemos mañana? 👇", autoPublish true, draft false, instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}, videoCoverMilliseconds 1500.
    - Confirma que la respuesta trae media en static.metricool.com. Si falla uno, reintenta una vez.
-9. Agrega los 21 slugs a `temas_usados.txt`, commit y push.
+9. Agrega los 35 slugs a `temas_usados.txt`, commit y push.
 9b. Si la cuenta ya tiene 500 seguidores o más, agrega en 1 de cada 3 textos: "🎁 Si te sirvió, mándanos un regalo en el Reel" (Regalos de Instagram se activan con 500 seguidores).
 10. Manda al usuario (español, breve) la tabla de la semana programada, los seguidores actuales, los 3 Reels con mejores resultados y cuánto falta para 500 (Regalos), 1.000 (Creator Marketplace) y 10.000 (Suscripciones).
 
 ## Formatos (investigación 6 dic 2026)
-Mezcla los 21 así y compara en la revisión de métricas (anota el formato de cada video):
-- 7 de **lista rápida**: "N cosas de tu perro que casi nadie sabe", un dato por escena, cierre "comenta el número". (Ejemplo de referencia: lista de 15 curiosidades de perros con 2,1 M de vistas en TikTok.)
-- 7 de **"habla tu perro" (POV)**: el perro narra en primera persona un dato verificado con humor ("Soy tu perro y no estoy loco cuando…"). (Formato "mascota con voz humana": 2,4 M de vistas, AdAnt oct 2026.)
-- 7 de **dato único** con gancho de contradicción.
+Mezcla los 35 así y compara en la revisión de métricas (anota el formato de cada video):
+- 12 de **lista rápida**: "N cosas de tu perro que casi nadie sabe", un dato por escena, cierre "comenta el número". (Ejemplo de referencia: lista de 15 curiosidades de perros con 2,1 M de vistas en TikTok.)
+- 12 de **"habla tu perro" (POV)**: el perro narra en primera persona un dato verificado con humor ("Soy tu perro y no estoy loco cuando…"). (Formato "mascota con voz humana": 2,4 M de vistas, AdAnt oct 2026.)
+- 11 de **dato único** con gancho de contradicción.
 Si después de 2 semanas un formato tiene claramente menos compartidos/alcance, bájalo a 3 y sube el ganador.
 
 ## Otras redes
