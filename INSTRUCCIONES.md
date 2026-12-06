@@ -21,3 +21,16 @@ Corre cada sábado. Hace 21 Reels para la semana siguiente (lunes a domingo) y l
 9. Agrega los 21 slugs a `temas_usados.txt`, commit y push.
 9b. Si la cuenta ya tiene 500 seguidores o más, agrega en 1 de cada 3 textos: "🎁 Si te sirvió, mándanos un regalo en el Reel" (Regalos de Instagram se activan con 500 seguidores).
 10. Manda al usuario (español, breve) la tabla de la semana programada, los seguidores actuales, los 3 Reels con mejores resultados y cuánto falta para 500 (Regalos), 1.000 (Creator Marketplace) y 10.000 (Suscripciones).
+
+## Formatos (investigación 6 dic 2026)
+Mezcla los 21 así y compara en la revisión de métricas (anota el formato de cada video):
+- 7 de **lista rápida**: "N cosas de tu perro que casi nadie sabe", un dato por escena, cierre "comenta el número". (Ejemplo de referencia: lista de 15 curiosidades de perros con 2,1 M de vistas en TikTok.)
+- 7 de **"habla tu perro" (POV)**: el perro narra en primera persona un dato verificado con humor ("Soy tu perro y no estoy loco cuando…"). (Formato "mascota con voz humana": 2,4 M de vistas, AdAnt oct 2026.)
+- 7 de **dato único** con gancho de contradicción.
+Si después de 2 semanas un formato tiene claramente menos compartidos/alcance, bájalo a 3 y sube el ganador.
+
+## Otras redes
+Antes de programar, llama getBrandSettings. Por cada red conectada además de Instagram, programa el MISMO video a la misma hora en el mismo post (providers con varias redes):
+- youtube: youtubeData {"title": título corto + " #shorts", "type": "short", "privacy": "public", "madeForKids": false, "isAiGeneratedContent": true, "category": "PETS_ANIMALS"}
+- tiktok: tiktokData {"privacyOption": "PUBLIC_TO_EVERYONE", "isAigc": true, "title": título corto}
+- facebook: facebookData {"type": "REEL"}
