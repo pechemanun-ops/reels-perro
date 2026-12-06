@@ -8,11 +8,11 @@ SUELO = 1095
 TEMA = {"bano": "casa", "olfato": "parque", "cabeza": "casa", "orejas": "parque", "jadeo": "parque", "revolcarse": "parque",
         "pasto": "parque", "dormir": "noche", "lamer": "casa", "colores": "parque", "panza": "casa", "calor": "parque",
         "palabras": "casa", "anios": "casa", "regano": "casa", "vueltas": "noche", "sentarse": "parque", "patear": "parque",
-        "toxicos": "casa", "nariz": "casa", "cola": "parque", "ojitos": "casa", "bostezo": "noche", "bigotes": "parque", "lista": "parque", "suenos": "noche"}
+        "toxicos": "casa", "nariz": "casa", "cola": "parque", "ojitos": "casa", "bostezo": "noche", "bigotes": "parque", "lista": "parque", "suenos": "noche", "ojosnoche": "noche", "dientes": "casa", "temperatura": "casa", "galgo": "parque", "basenji": "parque", "oido": "parque", "parpado": "casa", "dalmatas": "casa", "agua": "casa", "zoomies": "casa", "sabores": "casa", "superpoderes": "parque", "diferencias": "casa", "cosasquehago": "noche", "cachorros": "casa"}
 EMOJIS = {"bano": "🚽🐾❤️", "olfato": "👃🦴🌸", "cabeza": "❓🎾🧸", "orejas": "👂🐾❗", "jadeo": "🥵💧☀️", "revolcarse": "🌿🤢🐾",
           "pasto": "🌿🍃🐾", "dormir": "😴💤🌙", "lamer": "👅❤️🐾", "colores": "🎨🎾🌈", "panza": "🐾❤️✋", "calor": "🌡️🥵💧",
           "palabras": "💬🧠🎾", "anios": "🎂⏳🐶", "regano": "😔🦴❤️", "vueltas": "🌀🐺💤", "sentarse": "🦴⭐🐾", "patear": "🐾📩🌱",
-          "toxicos": "🍫🍇🧅", "nariz": "👃✨🐾", "cola": "🌀🎾😂", "ojitos": "🥺❤️🐾", "bostezo": "🥱💤😴", "bigotes": "✂️🚫🐾", "lista": "🤯🐾❓", "suenos": "😴💭🌙"}
+          "toxicos": "🍫🍇🧅", "nariz": "👃✨🐾", "cola": "🌀🎾😂", "ojitos": "🥺❤️🐾", "bostezo": "🥱💤😴", "bigotes": "✂️🚫🐾", "lista": "🤯🐾❓", "suenos": "😴💭🌙", "ojosnoche": "👀🌙✨", "dientes": "🦷🐶😁", "temperatura": "🌡️🐶❤️", "galgo": "💨🏃🐕", "basenji": "🎶🐶🌍", "oido": "👂🔊🐾", "parpado": "👁️🐶✨", "dalmatas": "⚪⚫🐾", "agua": "💧👅🐶", "zoomies": "🌀💨😂", "sabores": "👅🍖🐶", "superpoderes": "🦸👃👂", "diferencias": "🧍🐶🆚", "cosasquehago": "😴💦🌀", "cachorros": "🍼🐶❤️"}
 
 import re
 def grupos(s): return re.findall(r".\ufe0f?", s)
