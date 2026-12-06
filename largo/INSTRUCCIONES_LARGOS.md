@@ -9,7 +9,7 @@ Una tarea programada corre cada día y deja listo el lote del DÍA SIGUIENTE. Es
 - Conversiones con números redondeados a lo que dice la fuente (pulgadas→cm ×2.54, libras→kg ×0.4536, °F→°C).
 - Los 5 videos del día usan 5 formatos distintos (ver abajo). Nunca dos iguales el mismo día, nunca la misma raza dos veces.
   Esto es para que YouTube no los vea como contenido repetitivo hecho con plantilla (política de contenido no auténtico).
-- Duración final entre 8:30 y 10:30 min (mid-rolls necesitan 8 min). Unas 1,600–1,800 palabras por guion.
+- Duración final entre 8:30 y 10:30 min (mid-rolls necesitan 8 min). Unas 1,800–2,000 palabras por guion (1,500 palabras dieron 7–8 min en el día 1).
 
 ## Formatos (motor: largo/motor_largo.py)
 - `datos`: "10 datos de X que casi nadie sabe". Tarjetas @10 … @1. Voz ef_dora.
