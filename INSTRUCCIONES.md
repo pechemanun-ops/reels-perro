@@ -9,8 +9,8 @@ Corre cada sábado. Hace 35 Reels (5 diarios) para la semana siguiente (lunes a 
 3b. Elige 35 temas NUEVOS de perros que no estén en `temas_usados.txt`. Verifica cada dato con fuentes reales (AKC, ASPCA, VCA, PetMD, Merck Vet Manual, estudios con enlace). Si un dato no se confirma, cambia el tema. NO hagas temas de entrenamiento ni menciones Apapacho: todos con `cta="sigue"`.
 4. GANCHO (escena 1): nada de "¿Por qué tu perro…?". Usa una afirmación que contradiga una creencia, un dato concreto o un reto ("Bosteza frente a tu perro y mira si te copia"), verdadero según la fuente. La tarjeta de la escena 1 NO va vacía: 2-4 palabras fuertes. En la revisión de métricas usa IGRE30 (skip rate 3 s) e IGRE28: el gancho con menor skip rate es el modelo de la semana siguiente.
 4b. Reescribe solo la lista `VIDEOS` de `contenido.py` (mismo formato; ver SKILL en el chat original o el contenido actual). Agrega los slugs nuevos a `TEMA` y `EMOJIS` de `escenarios.py`.
-5. Revisa un cuadro por video: `python serie2.py N --prev` y mira `trabajo2/NN_slug/prev.png`.
-6. Renderiza 3 en paralelo con xargs -P 3 en segundo plano (nohup) y revisa avance cada pocos minutos; ~35 videos tardan ~1 hora: `python serie2.py N` para N=0..20. Resultado en `final2/`. Verifica con ffprobe que audio y video duren igual.
+5. Revisa un cuadro por video: `python serie3.py N --prev` y mira `trabajo2/NN_slug/prev.png`.
+6. Renderiza 3 en paralelo con xargs -P 3 en segundo plano (nohup) y revisa avance cada pocos minutos; ~35 videos tardan ~1 hora: `python serie3.py N` para N=0..20. Resultado en `final3/`. Verifica con ffprobe que audio y video duren igual.
 7. Copia los 35 mp4 a `videos/AAAA-MM-DD/` (fecha del lunes) en este repo, borra la carpeta de la semana anterior, commit y `git push`.
 8. Programa cada uno con Metricool `createScheduledPost`:
    - blogId 8604389, media `https://raw.githubusercontent.com/pechemanun-ops/reels-perro/main/videos/AAAA-MM-DD/NN_slug.mp4`
@@ -34,3 +34,9 @@ Antes de programar, llama getBrandSettings. Por cada red conectada además de In
 - youtube: youtubeData {"title": título corto + " #shorts", "type": "short", "privacy": "public", "madeForKids": false, "isAiGeneratedContent": true, "category": "PETS_ANIMALS"}
 - tiktok: tiktokData {"privacyOption": "PUBLIC_TO_EVERYONE", "isAigc": true, "title": título corto}
 - facebook: facebookData {"type": "REEL"}
+
+## Motor v3 (desde 6 dic 2026)
+Usa SIEMPRE `serie3.py` (perro_v3.py + escena_v3.py). Varias razas (border, labrador, dalmata, beagle, chihuahua, husky, basenji, galgo) y acciones por escena: acaricia (aparece el humano y lo acaricia), pelota (el humano la lanza y el perro corre), plato (toma agua), olfatea (rastro de olor), corre, salta, saluda.
+- La raza se elige sola (RAZA_FIJA por tema o rotación); puedes forzarla con `raza="labrador"` en el dict del video.
+- La acción se elige sola por palabras del texto; puedes forzarla con un 4.º elemento en la escena: ("texto", "tarjeta", POSE, "pelota").
+- Cada video debe tener al menos 2 acciones distintas y al menos 1 escena con el humano. Revisa el prev.png: el humano no debe tapar el título.
