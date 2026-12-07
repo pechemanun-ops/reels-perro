@@ -9,7 +9,7 @@ Formato | slug | raza | categoría de Commons sugerida | hora
 - antes | 04_border-collie | Border Collie | Border Collie | 16:30
 - documental | 05_labrador | Labrador Retriever | Labrador Retriever (+ Yellow/Black/Chocolate) | 18:00
 
-## Día 2 — martes 8 dic
+## Día 2 — martes 8 dic — HECHO (programado el 7 dic)
 - mitos | 06_pug | Pug | Pug | 10:00
 - documental | 07_rottweiler | Rottweiler | Rottweiler | 13:00
 - datos | 08_dalmata | Dálmata | Dalmatian (dog) | 15:00
