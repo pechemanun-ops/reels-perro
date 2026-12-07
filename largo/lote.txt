@@ -1,5 +1,2 @@
-06_pug|pug
-07_rottweiler|rottweiler
-08_dalmata|dalmata,dalmata-b,dalmata-c
-09_beagle|beagle
-10_akita|akita,akita-h
+04_border-collie|border-collie
+05_labrador|labrador
