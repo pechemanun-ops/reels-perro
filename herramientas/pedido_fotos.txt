@@ -1,6 +1,2 @@
-Pug|pug|60|pug dog
-Rottweiler|rottweiler|60|rottweiler dog
-Dalmatian (dog)|dalmata|60|dalmatian dog
-Beagle|beagle|60|beagle dog
-Akita Inu|akita|60|akita inu dog
-Hachikō|akita-h|20|Hachiko
+Dalmatian puppies|dalmata-b|30|dalmatian puppy
+Dalmatians in art|dalmata-c|15|dalmatian painting
