@@ -1,3 +1,6 @@
-Yellow Labrador Retrievers|labrador-a|40|yellow labrador retriever
-Black Labrador Retrievers|labrador-b|40|black labrador retriever
-Chocolate Labrador Retrievers|labrador-c|30|chocolate labrador retriever
+Pug|pug|60|pug dog
+Rottweiler|rottweiler|60|rottweiler dog
+Dalmatian (dog)|dalmata|60|dalmatian dog
+Beagle|beagle|60|beagle dog
+Akita Inu|akita|60|akita inu dog
+Hachikō|akita-h|20|Hachiko
