@@ -38,7 +38,7 @@ def pose_en(seg, t):
 
 XS = [520, 640, 490, 610, 500, 590, 520]
 PISO = 1095
-RAZA_FIJA = {"dalmatas": "dalmata", "galgo": "galgo", "basenji": "basenji", "cachorros": "dalmata", "olfato": "beagle", "oido": "husky",
+RAZA_FIJA = {"bano": "border", "dalmatas": "dalmata", "galgo": "galgo", "basenji": "basenji", "cachorros": "dalmata", "olfato": "beagle", "oido": "husky",
              "temperatura": "chihuahua", "dientes": "labrador", "palabras": "border"}
 ROTA = ["labrador", "beagle", "husky", "border", "chihuahua", "dalmata", "basenji"]
 RAZA = V.get("raza") or RAZA_FIJA.get(V["slug"]) or ROTA[zlib.crc32(V["slug"].encode()) % len(ROTA)]
@@ -62,7 +62,6 @@ def _xf(i):
     a = ACC[i] if i < len(ACC) else "nada"
     return 470 if a in ("acaricia", "saluda") else 520 if a == "pelota" else XS[i % len(XS)]
 def posicion(t, seg):
-    if t < 0.9: return -260 + 780 * suav(t / 0.9), 1.0, False
     i = max(j for j, s in enumerate(seg) if s["ini"] <= t + 1e-6); lt = t - seg[i]["ini"]; a = ACC[i]
     x0, x1 = (_xf(i - 1) if i else 520), _xf(i)
     if a == "corre" and lt < 2.6:
@@ -82,6 +81,13 @@ def _old_posicion(t, seg):
     andando = 0.0 < k < 1.0 and x0 != x1
     return x0 + (x1 - x0) * suav(k), (1.0 if andando else 0.0), (andando and x1 < x0)
 
+def partir(txt, f, ancho):
+    out, cur = [], ""
+    for w in txt.split():
+        p = (cur + " " + w).strip()
+        if f.getlength(p) > ancho and cur: out.append(cur); cur = w
+        else: cur = p
+    return out + [cur]
 def hacer_frame(t, seg, vis, total):
     fr = base.BG.copy()
     if TEMA == "noche": base.estrellas(fr, t, 0.9)
@@ -134,6 +140,13 @@ def hacer_frame(t, seg, vis, total):
         etq(d, "tú  |  tu perro (aprox.)", 540, 440, 30, (210, 210, 225), q)
     # tarjeta del dato
     card = V["esc"][i][1]
+    if i == 0 and card:
+        q = min(1.0, (seg[0]["fin"] - t) / 0.3) * a_out; pop_ = 1.0 + 0.25 * max(0.0, 1 - t / 0.25)
+        f = fuente(int(104 * pop_)); lineas = partir(card, f, 980)
+        for k, ln in enumerate(lineas):
+            y = 395 + k * 115 * pop_
+            d.text((540 - f.getlength(ln) / 2, y), ln, font=f, fill=(255, 214, 10, int(255 * q)), stroke_width=10, stroke_fill=(15, 12, 20, int(255 * q)))
+        card = None
     if card:
         q = suav((lt - 0.25) / 0.35) * min(1.0, (seg[i]["fin"] - t) / 0.3) * a_out
         if q > 0:
@@ -157,12 +170,16 @@ def hacer_frame(t, seg, vis, total):
     for s in seg:
         if s["ini"] <= t < s["fin"]: base.subtitulo(d, s, t)
     fondo = Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).convert("RGBA")
-    return np.asarray(Image.alpha_composite(fondo, capa).convert("RGB"))
+    img = Image.alpha_composite(fondo, capa).convert("RGB")
+    if t < 0.6:
+        z = 1.0 + 0.14 * (1 - suav(t / 0.6)); cw, ch = int(W / z), int(H / z)
+        img = img.crop(((W - cw) // 2, (H - ch) // 2 - 60, (W - cw) // 2 + cw, (H - ch) // 2 - 60 + ch)).resize((W, H), Image.BILINEAR)
+    return np.asarray(img)
 base.hacer_frame = hacer_frame
 
 def efectos(seg, vis, total):
     p = np.zeros(int(total * SR) + SR)
-    poner(p, campana(784, 2.0, 0.35), 0.05); poner(p, brillos(1.0, 0.25, 1700), 0.1)
+    poner(p, pop(420, 0.9), 0.0); poner(p, whoosh(0.5, 0.5), 0.0); poner(p, campana(784, 2.0, 0.35), 0.05); poner(p, brillos(1.0, 0.25, 1700), 0.1)
     for k, s in enumerate(seg):
         if k: poner(p, whoosh(0.9, 0.4), s["ini"] - 0.45)
         if V["esc"][k][1]: poner(p, pop(500 + 90 * k, 0.45), s["ini"] + 0.3)
@@ -176,7 +193,7 @@ def voz_kokoro():
     KK = os.path.expanduser("~/kokoro"); k = Kokoro(f"{KK}/kokoro.onnx", f"{KK}/voices.bin")
     os.makedirs("audio", exist_ok=True); durs = []
     for i, (_, txt) in enumerate(base.SEGS):
-        a, sr = k.create(txt, voice="em_alex", speed=1.0, lang="es"); sf.write(f"audio/seg{i}.wav", a, sr)
+        a, sr = k.create(txt, voice="em_alex", speed=1.12, lang="es"); sf.write(f"audio/seg{i}.wav", a, sr)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"audio/seg{i}.wav", "-b:a", "192k", f"audio/seg{i}.mp3"], check=True)
         durs.append(len(a) / sr)
     return durs

@@ -40,3 +40,9 @@ Usa SIEMPRE `serie3.py` (perro_v3.py + escena_v3.py). Varias razas (border, labr
 - La raza se elige sola (RAZA_FIJA por tema o rotación); puedes forzarla con `raza="labrador"` en el dict del video.
 - La acción se elige sola por palabras del texto; puedes forzarla con un 4.º elemento en la escena: ("texto", "tarjeta", POSE, "pelota").
 - Cada video debe tener al menos 2 acciones distintas y al menos 1 escena con el humano. Revisa el prev.png: el humano no debe tapar el título.
+
+## Arranque (6 dic 2026, tras ver 48 % de omisión a 3 s y 7 s de 22 de tiempo promedio)
+- El perro está en cuadro desde el cuadro 0 (sin entrada caminando), acercamiento de cámara 0–0.6 s y golpe de sonido al inicio (ya en serie3.py).
+- La tarjeta de la escena 1 se muestra GRANDE al centro (gancho de 2-4 palabras). Debe ser la frase más fuerte del video.
+- Voz a speed=1.12; el video debe durar 20 s o menos.
+- Sube cada lote a una carpeta NUEVA en videos/ (raw.githubusercontent guarda caché; nunca sobrescribas un archivo ya usado).
