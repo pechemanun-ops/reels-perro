@@ -1,2 +1,6 @@
-Dalmatian puppies|dalmata-b|30|dalmatian puppy
-Dalmatians in art|dalmata-c|15|dalmatian painting
+French Bulldog|bulldog-frances|60|french bulldog
+Dobermann|doberman|60|dobermann dog
+Shih Tzu|shih-tzu|60|shih tzu dog
+American Pit Bull Terrier|pitbull|60|american pit bull terrier
+St. Bernard (dog)|san-bernardo|60|saint bernard dog
+Barry (dog)|san-bernardo-b|15|barry saint bernard
