@@ -1,6 +1,4 @@
-French Bulldog|bulldog-frances|60|french bulldog
-Dobermann|doberman|60|dobermann dog
-Shih Tzu|shih-tzu|60|shih tzu dog
-American Pit Bull Terrier|pitbull|60|american pit bull terrier
-St. Bernard (dog)|san-bernardo|60|saint bernard dog
-Barry (dog)|san-bernardo-b|15|barry saint bernard
+Dobermann puppies|doberman-b|30|dobermann puppy
+Dobermann in dog shows|doberman-c|20|dobermann dog show
+St. Bernard puppies|san-bernardo-c|30|saint bernard puppy
+Barry (dog)|san-bernardo-d|10|great st bernard hospice dogs
