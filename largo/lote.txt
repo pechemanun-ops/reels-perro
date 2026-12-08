@@ -1,5 +1,5 @@
-06_pug|pug
-07_rottweiler|rottweiler
-08_dalmata|dalmata,dalmata-b,dalmata-c
-09_beagle|beagle
-10_akita|akita,akita-h
+11_bulldog-frances|bulldog-frances
+12_doberman|doberman,doberman-b,doberman-c
+13_shih-tzu|shih-tzu
+14_pitbull|pitbull
+15_san-bernardo|san-bernardo,san-bernardo-c,san-bernardo-d
