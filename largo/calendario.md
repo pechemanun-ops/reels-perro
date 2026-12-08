@@ -16,7 +16,7 @@ Formato | slug | raza | categoría de Commons sugerida | hora
 - antes | 09_beagle | Beagle | Beagle | 16:30
 - historia | 10_akita | Akita Inu (Hachikō) | Akita Inu | 18:00
 
-## Día 3 — miércoles 9 dic
+## Día 3 — miércoles 9 dic — HECHO (programado el 8 dic)
 - antes | 11_bulldog-frances | Bulldog Francés | French Bulldog | 10:00
 - datos | 12_doberman | Dóberman | Dobermann | 13:00
 - documental | 13_shih-tzu | Shih Tzu | Shih Tzu | 15:00
