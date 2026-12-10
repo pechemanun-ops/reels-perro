@@ -269,9 +269,9 @@ def render(h, out, tmp="trabajo_toon"):
     SR = 24000; pista, segs, t = [], [], 0.0
     for it in h["tomas"]:
         voz, quien, spec = it[0], it[1], it[2]; dmin = spec.get("dur", 0.0)
-        if voz: a, SR = k.create(voz, voice=VOCES[quien], speed=1.12, lang="es"); a = np.asarray(a, np.float32)
+        if voz: a, SR = k.create(voz, voice=VOCES[quien], speed=1.25, lang="es"); a = np.asarray(a, np.float32)
         else: a = np.zeros(1, np.float32)
-        dur = max(len(a) / SR + 0.12, dmin); segs.append((t, dur)); t += dur
+        dur = max(len(a) / SR + 0.05, dmin * 0.75); segs.append((t, dur)); t += dur
         pista.append(np.concatenate([a, np.zeros(int(dur * SR) - len(a), np.float32)]))
     a = np.concatenate(pista)
     for t0, _ in segs:

@@ -1,6 +1,6 @@
 # Sagas de 3 partes: cada parte abre con el momento más fuerte y corta en suspenso.
 from historias_toon import CU_N, CU_H, CU_S, CU_P
-B = lambda n: f"PARTE {n} DE 3"
+B = lambda n: f"PARTE {n}"
 FIN2 = ("Parte dos, mañana.", "m", dict(bg="#151520", fx=("chispas",), dur=1.2), "CONTINUARÁ... PARTE 2")
 FIN3 = ("Parte tres, mañana.", "m", dict(bg="#151520", fx=("chispas",), dur=1.2), "CONTINUARÁ... PARTE 3")
 JEFE = dict(lentes=True, ropa=(110, 120, 140), pelo=(40, 40, 45))
@@ -142,7 +142,7 @@ for h in SAGAS:
     t = h["tomas"]
     if t[-1][0] and t[-1][0].startswith("Parte"):
         n = "2" if "dos" in t[-1][0] else "3"
-        prev = dict(t[-2][2]); prev["dur"] = 1.3; prev["fx"] = tuple(prev.get("fx", ())) + ("rayas",)
+        prev = dict(t[-2][2]); prev["dur"] = 0.9; prev["fx"] = tuple(prev.get("fx", ())) + ("rayas",)
         t[-1] = (t[-1][0], "m", prev, f"¿QUÉ PASARÁ? PARTE {n} MAÑANA")
 G = dict(loteria=("SE COMIÓ EL BOLETO DE 10 MILLONES", ("boleto", "millones", "comió", "vence", "mío", "huesos", "cobramos", "vecina")),
          cama=("ALGO VIVE DEBAJO DE MI CAMA", ("cama", "ojos", "monstruo", "salir", "algo", "papá", "callejero", "lodo")),

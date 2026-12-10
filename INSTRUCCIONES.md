@@ -67,3 +67,5 @@ Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo ca
   Partes 2 y 3 abren resumiendo el suspenso en la primera frase. La 3 cierra con final feliz o gracioso.
 - Caption: "<título> (Parte N de 3)" + pedir que lo manden a alguien + "Comenta qué crees que pasa".
 - Historias sueltas ya hechas y no publicadas (robo, calcetines, ventana, gordo, escapa, globos, feo, tresdias, bebe, tarea, cadena, viejito, veinte, escuela, intruso) quedan de reserva en videos/toon1/.
+- 10 dic: badge solo "PARTE N" (sin "DE 3"), voz a velocidad 1.25, cierre 0.9 s (videos ~10–16 s).
+- PRIORIDAD: historias que hagan SENTIR (abandono, injusticia, villano, rescate). Datos del 10 dic: "Amarrado a un poste" 719 vistas, "La vecina malvada" 487, "Monstruo" 155, Reels de datos ~115–143.
