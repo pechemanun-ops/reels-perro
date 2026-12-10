@@ -1,5 +1,4 @@
-Poodle|caniche|60|poodle dog
-Pomeranian (dog)|pomerania|60|pomeranian dog
-Boxer (dog)|boxer|60|boxer dog
-Yorkshire Terrier|yorkshire|60|yorkshire terrier dog
-Malinois|malinois|60|belgian malinois dog
+Pomeranian (dog) puppies|pomerania-b|40|pomeranian dog puppy
+Pomeranians in art|pomerania-c|25|pomeranian dog orange
+Malinois puppies|malinois-b|30|belgian malinois police dog
+Belgian Malinois in military service|malinois-c|30|belgian malinois military working dog
