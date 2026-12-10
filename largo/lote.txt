@@ -1,2 +1,2 @@
-24_corgi|corgi
-25_cocker|cocker,cocker-b
+22_schnauzer|schnauzer,schnauzer-b,schnauzer-c
+23_gran-danes|gran-danes,gran-danes-b
