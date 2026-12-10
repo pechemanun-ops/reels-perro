@@ -61,7 +61,7 @@ Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo ca
 ## DESDE EL 11 DIC 2026: SAGAS DE 3 PARTES (reemplaza historias sueltas)
 - Cada semana: 5 historias × 3 partes = 15 Reels, más 20 partes de la siguiente tanda si hay hueco (5 por día).
 - Partes 1 el primer día (los 5 horarios), partes 2 al día siguiente, partes 3 el tercero. Mismo orden de horarios.
-- Motor: `motor_toon/sagas.py` (lista SAGAS; badge "PARTE N DE 3"). Render: `python3 toon.py sagas.py slug1,slug2`.
+- Motor: `motor_toon/sagas.py` (lista SAGAS; barra fija arriba con el gancho "gancho", palabras clave en amarillo "clave", badge "PARTE N DE 3"). Render: `python3 toon.py sagas.py slug1,slug2`.
 - Reglas: la parte 1 abre con la frase más fuerte (premio, monstruo, vergüenza, abandono, misterio), sin intro.
   Cada parte dura 11–18 s y CORTA en el momento de más suspenso; el cierre repite esa imagen con "¿QUÉ PASARÁ? PARTE N MAÑANA".
   Partes 2 y 3 abren resumiendo el suspenso en la primera frase. La 3 cierra con final feliz o gracioso.

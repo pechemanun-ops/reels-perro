@@ -144,4 +144,14 @@ for h in SAGAS:
         n = "2" if "dos" in t[-1][0] else "3"
         prev = dict(t[-2][2]); prev["dur"] = 1.3; prev["fx"] = tuple(prev.get("fx", ())) + ("rayas",)
         t[-1] = (t[-1][0], "m", prev, f"¿QUÉ PASARÁ? PARTE {n} MAÑANA")
+G = dict(loteria=("SE COMIÓ EL BOLETO DE 10 MILLONES", ("boleto", "millones", "comió", "vence", "mío", "huesos", "cobramos", "vecina")),
+         cama=("ALGO VIVE DEBAJO DE MI CAMA", ("cama", "ojos", "monstruo", "salir", "algo", "papá", "callejero", "lodo")),
+         junta=("ENSEÑÓ LOS CALZONES DE PAPÁ EN SU JUNTA", ("calzones", "junta", "jefe", "rojo", "reír", "calle")),
+         carretera=("LO ABANDONARON EN LA CARRETERA", ("carretera", "luces", "tráiler", "jaula", "llover", "frenó", "perrito")),
+         regreso=("VOLVIÓ DESPUÉS DE 1 AÑO CON UN MENSAJE", ("ayuda", "año", "collar", "señor", "ambulancia", "tomás", "familia")))
+for h in SAGAS:
+    g, k = G[h["slug"][:-1]]; h["gancho"] = g; h["clave"] = k
+    for it in h["tomas"]:
+        for c in ("o", "o2"):
+            if c in it[2]: it[2][c] = [(o[0], o[1], o[2] + 130, *o[3:]) if o[0] not in ("cuerda",) and o[2] <= 1000 else o for o in it[2][c]]
 HISTORIAS = SAGAS

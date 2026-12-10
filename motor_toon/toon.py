@@ -232,10 +232,33 @@ def toma(d, spec, lt, dur):
         for k in range(60): rx = (k * 173 + 40) % W; ry = (k * 311 + lt * 2400) % (H + 200) - 100; d.line([(rx, ry), (rx - 14, ry + 60)], fill=(225, 235, 250), width=5)
     if "linterna" in fx: oscuro_linterna(d, *spec.get("luz", (540, 1300)), 70 + 330 * ease(lt / 0.4))
 
-def badge(d, txt):
-    if not txt: return
-    f = ImageFont.truetype(FUENTE, 54); w = d.textlength(txt, font=f) / 2 + 36
-    d.rounded_rectangle([W / 2 - w, 120, W / 2 + w, 200], 40, fill=(215, 40, 40), outline=(255, 255, 255), width=6); d.text((W / 2, 160), txt, font=f, fill=(255, 255, 255), anchor="mm")
+AMAR = (255, 214, 40)
+def _lineas(d, txt, f, ancho):
+    out, cur = [], ""
+    for w in txt.split():
+        if cur and d.textlength(cur + " " + w, font=f) > ancho: out.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    return out + [cur]
+def _pinta(d, y, linea, f, base, clave, sw):
+    ws = linea.split(); esp = d.textlength(" ", font=f); x = W / 2 - d.textlength(linea, font=f) / 2
+    for w in ws:
+        lim = w.strip("¡!¿?.,…").lower(); col = AMAR if (any(c.isdigit() for c in w) or lim in clave) else base
+        d.text((x, y), w, font=f, fill=col, anchor="lm", stroke_width=sw, stroke_fill=(20, 20, 25)); x += d.textlength(w, font=f) + esp
+def badge(d, h, cap=""):
+    if not h: return
+    clave = set(h.get("clave", ()))
+    if h.get("gancho"):
+        f = ImageFont.truetype(FUENTE, 60); ls = _lineas(d, h["gancho"], f, 960)
+        d.rectangle([0, 115, W, 140 + 74 * len(ls)], fill=(20, 20, 25))
+        for i, l in enumerate(ls): _pinta(d, 165 + i * 74, l, f, (255, 255, 255), clave, 0)
+        y0 = 140 + 74 * len(ls)
+    else: y0 = 115
+    if h.get("badge"):
+        f = ImageFont.truetype(FUENTE, 44); w = d.textlength(h["badge"], font=f) / 2 + 30
+        d.rounded_rectangle([W / 2 - w, y0 + 20, W / 2 + w, y0 + 84], 32, fill=(215, 40, 40), outline=(255, 255, 255), width=5); d.text((W / 2, y0 + 52), h["badge"], font=f, fill=(255, 255, 255), anchor="mm")
+    if cap:
+        f = C.F_CAP
+        for i, l in enumerate(_lineas(d, cap, f, 900)): _pinta(d, y0 + 150 + i * 80, l, f, (215, 40, 40) if False else (255, 255, 255), clave, 10)
 
 VOCES = {"f": "ef_dora", "m": "em_alex", "n": "em_santa"}
 
@@ -262,7 +285,7 @@ def render(h, out, tmp="trabajo_toon"):
     for f in range(int(t * FPS)):
         tt = f / FPS; i = max(j for j, (t0, _) in enumerate(segs) if t0 <= tt + 1e-9); lt = tt - segs[i][0]
         im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); it = h["tomas"][i]
-        toma(d, it[2], lt, segs[i][1]); C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper()); badge(d, h.get("badge"))
+        toma(d, it[2], lt, segs[i][1]); (badge(d, h, it[3] if len(it) > 3 else (it[0] or "").upper()) if h.get("gancho") else (C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper()), badge(d, h)))
         if lt < 0.06: im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), 0.35)
         pr.stdin.write(im.tobytes())
     pr.stdin.close(); pr.wait(); return t
@@ -270,7 +293,7 @@ def render(h, out, tmp="trabajo_toon"):
 def prev(h, out):
     n = len(h["tomas"]); tiles = []
     for it in h["tomas"]:
-        im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); toma(d, it[2], 0.9, 1.5); C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper()); badge(d, h.get("badge")); tiles.append(im.resize((180, 320)))
+        im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); toma(d, it[2], 0.9, 1.5); (badge(d, h, it[3] if len(it) > 3 else (it[0] or "").upper()) if h.get("gancho") else (C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper()), badge(d, h))); tiles.append(im.resize((180, 320)))
     c = Image.new("RGB", (180 * 6, 320 * ((n + 5) // 6)))
     for k, im in enumerate(tiles): c.paste(im, ((k % 6) * 180, (k // 6) * 320))
     c.save(out)
