@@ -1,2 +1,1 @@
-22_schnauzer|schnauzer,schnauzer-b,schnauzer-c
-23_gran-danes|gran-danes,gran-danes-b
+21_xolo|xolo,xolo-b,xolo-c,xolo-d
