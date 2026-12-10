@@ -56,3 +56,8 @@ toon: viejito
 toon: veinte
 toon: escuela
 toon: intruso
+saga: loteria
+saga: cama (monstruo bajo la cama)
+saga: junta (calzones en la junta)
+saga: carretera
+saga: regreso (volvió con mensaje)

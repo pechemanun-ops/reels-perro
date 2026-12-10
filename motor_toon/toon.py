@@ -87,7 +87,7 @@ def hoja(d, x, y, s=1.0, rota=False):
     poli(d, pts, (255, 255, 250))
     for k in range(5): d.line([(x - S(80), y - S(90) + S(45) * k), (x + S(60), y - S(90) + S(45) * k)], fill=(150, 170, 220), width=5)
 def letrero(d, x, y, s=1.0, texto="", col=(255, 255, 255)):
-    f = ImageFont.truetype(FUENTE, int(56 * s)); w = d.textlength(texto, font=f) / 2 + 40 * s
+    f = ImageFont.truetype(FUENTE, max(1, int(56 * s))); w = d.textlength(texto, font=f) / 2 + 40 * s
     d.rounded_rectangle([x - w, y - 55 * s, x + w, y + 55 * s], int(20 * s), fill=col, outline=K, width=8); d.text((x, y), texto, font=f, fill=K, anchor="mm")
 def hueso(d, x, y, s=1.0):
     S = lambda v: v * s
@@ -134,6 +134,28 @@ OBJ = dict(plato=lambda d, x, y, s, t, *a: plato(d, x, y, s, *(a or (True,))), c
            huella=lambda d, x, y, s, t, *a: huella(d, x, y, s), casita=lambda d, x, y, s, t, *a: casita(d, x, y, s),
            cuerda=lambda d, x, y, s, t, *a: cuerda(d, *a), avispa=lambda d, x, y, s, t, *a: avispa(d, x, y, s, t), corazon=lambda d, x, y, s, t, *a: corazon(d, x, y, 60 * s),
            lagrima=lambda d, x, y, s, t, *a: lagrima(d, x, y, s, t))
+
+def compu(d, x, y, s=1.0):
+    S = lambda v: v * s
+    d.rounded_rectangle([x - S(330), y - S(430), x + S(330), y - S(20)], int(S(24)), fill=(40, 42, 50), outline=K, width=9)
+    d.rectangle([x - S(295), y - S(395), x + S(295), y - S(55)], fill=(150, 200, 235))
+    poli(d, [(x - S(400), y - S(20)), (x + S(400), y - S(20)), (x + S(440), y + S(30)), (x - S(440), y + S(30))], (170, 170, 180))
+    elipse(d, x + S(250), y - S(360), S(14), S(14), (230, 40, 40), 0)
+def calzon(d, x, y, s=1.0, col=(250, 250, 250)):
+    S = lambda v: v * s
+    poli(d, [(x - S(120), y - S(70)), (x + S(120), y - S(70)), (x + S(110), y + S(10)), (x + S(30), y + S(80)), (x, y + S(40)), (x - S(30), y + S(80)), (x - S(110), y + S(10))], col)
+    for k in range(-2, 3): elipse(d, x + S(k * 45), y - S(15), S(13), S(13), (230, 80, 110), 0)
+    linea(d, [(x - S(118), y - S(55)), (x + S(118), y - S(55))], K, 7)
+def boleto(d, x, y, s=1.0):
+    f = ImageFont.truetype(FUENTE, max(1, int(46 * s))); S = lambda v: v * s
+    d.rounded_rectangle([x - S(230), y - S(120), x + S(230), y + S(120)], int(S(18)), fill=(255, 225, 90), outline=K, width=8)
+    d.text((x, y - S(55)), "LOTERÍA", font=f, fill=(200, 30, 40), anchor="mm"); d.text((x, y + S(30)), "$10,000,000", font=f, fill=K, anchor="mm")
+def faros(d, x, y, s=1.0, t=0.0):
+    r = s * (90 + 25 * math.sin(t * 6))
+    for dx in (-200, 200):
+        for k, a in ((2.4, (90, 90, 60)), (1.6, (200, 190, 120)), (1.0, (255, 250, 210))): elipse(d, x + dx * s, y, r * k, r * k * 0.8, a, 0)
+OBJ.update(faros=lambda d, x, y, s, t, *a: faros(d, x, y, s, t), compu=lambda d, x, y, s, t, *a: compu(d, x, y, s), calzon=lambda d, x, y, s, t, *a: calzon(d, x, y, s, *a),
+           boleto=lambda d, x, y, s, t, *a: boleto(d, x, y, s))
 
 # ---------- fondos ----------
 def fondo(d, bg, t):
@@ -210,6 +232,11 @@ def toma(d, spec, lt, dur):
         for k in range(60): rx = (k * 173 + 40) % W; ry = (k * 311 + lt * 2400) % (H + 200) - 100; d.line([(rx, ry), (rx - 14, ry + 60)], fill=(225, 235, 250), width=5)
     if "linterna" in fx: oscuro_linterna(d, *spec.get("luz", (540, 1300)), 70 + 330 * ease(lt / 0.4))
 
+def badge(d, txt):
+    if not txt: return
+    f = ImageFont.truetype(FUENTE, 54); w = d.textlength(txt, font=f) / 2 + 36
+    d.rounded_rectangle([W / 2 - w, 120, W / 2 + w, 200], 40, fill=(215, 40, 40), outline=(255, 255, 255), width=6); d.text((W / 2, 160), txt, font=f, fill=(255, 255, 255), anchor="mm")
+
 VOCES = {"f": "ef_dora", "m": "em_alex", "n": "em_santa"}
 
 def render(h, out, tmp="trabajo_toon"):
@@ -235,7 +262,7 @@ def render(h, out, tmp="trabajo_toon"):
     for f in range(int(t * FPS)):
         tt = f / FPS; i = max(j for j, (t0, _) in enumerate(segs) if t0 <= tt + 1e-9); lt = tt - segs[i][0]
         im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); it = h["tomas"][i]
-        toma(d, it[2], lt, segs[i][1]); C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper())
+        toma(d, it[2], lt, segs[i][1]); C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper()); badge(d, h.get("badge"))
         if lt < 0.06: im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), 0.35)
         pr.stdin.write(im.tobytes())
     pr.stdin.close(); pr.wait(); return t
@@ -243,7 +270,7 @@ def render(h, out, tmp="trabajo_toon"):
 def prev(h, out):
     n = len(h["tomas"]); tiles = []
     for it in h["tomas"]:
-        im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); toma(d, it[2], 0.9, 1.5); C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper()); tiles.append(im.resize((180, 320)))
+        im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); toma(d, it[2], 0.9, 1.5); C.caption(d, it[3] if len(it) > 3 else (it[0] or "").upper()); badge(d, h.get("badge")); tiles.append(im.resize((180, 320)))
     c = Image.new("RGB", (180 * 6, 320 * ((n + 5) // 6)))
     for k, im in enumerate(tiles): c.paste(im, ((k % 6) * 180, (k // 6) * 320))
     c.save(out)
