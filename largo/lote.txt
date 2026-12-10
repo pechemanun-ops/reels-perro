@@ -1,1 +1,1 @@
-17_pomerania|pomerania,pomerania-b,pomerania-c,pomerania-d,pomerania-e
+16_caniche|caniche
