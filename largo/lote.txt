@@ -1,1 +1,5 @@
 16_caniche|caniche
+17_pomerania|pomerania,pomerania-b,pomerania-c,pomerania-d,pomerania-e
+18_boxer|boxer
+19_yorkshire|yorkshire
+20_malinois|malinois,malinois-b,malinois-c

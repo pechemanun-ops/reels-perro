@@ -23,7 +23,7 @@ Formato | slug | raza | categoría de Commons sugerida | hora
 - mitos | 14_pitbull | American Pit Bull Terrier | American Pit Bull Terrier | 16:30
 - historia | 15_san-bernardo | San Bernardo (Barry) | St. Bernard (dog) | 18:00
 
-## Día 4 — jueves 10 dic
+## Día 4 — jueves 10 dic — HECHO (programado el 9 dic)
 - datos | 16_caniche | Caniche / Poodle | Poodle | 10:00
 - documental | 17_pomerania | Pomerania | Pomeranian (dog) | 13:00
 - mitos | 18_boxer | Bóxer | Boxer (dog) | 15:00
