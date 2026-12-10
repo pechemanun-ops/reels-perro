@@ -1,5 +1,4 @@
-11_bulldog-frances|bulldog-frances
-12_doberman|doberman,doberman-b,doberman-c
-13_shih-tzu|shih-tzu
-14_pitbull|pitbull
-15_san-bernardo|san-bernardo,san-bernardo-c,san-bernardo-d
+16_caniche|caniche
+18_boxer|boxer
+19_yorkshire|yorkshire
+20_malinois|malinois,malinois-b,malinois-c
