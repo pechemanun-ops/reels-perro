@@ -1,4 +1,5 @@
-Dobermann puppies|doberman-b|30|dobermann puppy
-Dobermann in dog shows|doberman-c|20|dobermann dog show
-St. Bernard puppies|san-bernardo-c|30|saint bernard puppy
-Barry (dog)|san-bernardo-d|10|great st bernard hospice dogs
+Poodle|caniche|60|poodle dog
+Pomeranian (dog)|pomerania|60|pomeranian dog
+Boxer (dog)|boxer|60|boxer dog
+Yorkshire Terrier|yorkshire|60|yorkshire terrier dog
+Malinois|malinois|60|belgian malinois dog
