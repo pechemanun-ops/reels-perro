@@ -36,3 +36,23 @@ superpoderes
 diferencias
 cosasquehago
 cachorros
+toon: poste
+toon: monstruo
+toon: vecina
+toon: pared
+toon: caja
+toon: robo
+toon: calcetines
+toon: ventana
+toon: gordo
+toon: escapa
+toon: globos
+toon: feo
+toon: tresdias
+toon: bebe
+toon: tarea
+toon: cadena
+toon: viejito
+toon: veinte
+toon: escuela
+toon: intruso

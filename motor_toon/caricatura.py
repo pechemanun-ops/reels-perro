@@ -8,7 +8,7 @@ W, H, FPS = 1080, 1920, 30
 K = (25, 20, 25)          # contorno
 LW = 9                    # grosor de contorno
 OUT = "final_hist/caricatura1.mp4"; TMP = "trabajo_car"; os.makedirs(TMP, exist_ok=True); os.makedirs("final_hist", exist_ok=True)
-FUENTE = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+FUENTE = next((f for f in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "Poppins-Bold.ttf"), "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf") if os.path.exists(f)), "DejaVuSans-Bold.ttf")
 F_CAP = ImageFont.truetype(FUENTE, 66)
 
 def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)

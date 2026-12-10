@@ -46,3 +46,14 @@ Usa SIEMPRE `serie3.py` (perro_v3.py + escena_v3.py). Varias razas (border, labr
 - La tarjeta de la escena 1 se muestra GRANDE al centro (gancho de 2-4 palabras). Debe ser la frase más fuerte del video.
 - Voz a speed=1.12; el video debe durar 20 s o menos.
 - Sube cada lote a una carpeta NUEVA en videos/ (raw.githubusercontent guarda caché; nunca sobrescribas un archivo ya usado).
+
+## DESDE EL 10 DIC 2026: LOS REELS SON CARICATURAS CON HISTORIA (reemplaza formatos de datos)
+Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo caricatura plana (contorno negro grueso, colores pastel, cortes rápidos ~1 s, texto rojo arriba con borde blanco, voz Kokoro).
+- Motor: carpeta `motor_toon/` (toon.py + caricatura*.py + Poppins-Bold.ttf). Copia la carpeta a un directorio de trabajo y corre ahí.
+- Cada historia es un dict en un archivo `historias_<semana>.py` con el mismo formato que `motor_toon/historias_toon.py` (lee ese archivo como ejemplo: fondos, personajes `nina/senora/hombre/perro.<variante>/cachorro`, objetos, efectos `rayas/chispas/corazones/lluvia/linterna`).
+- Render: `python3 toon.py historias_<semana>.py slug1,slug2,... ` (sale en final_toon/). Vista previa: añade `--prev` y REVISA la imagen antes de renderizar.
+- REGLA DEL GANCHO: la toma 1 es el momento más fuerte o intrigante (alguien abandona a un perro, un monstruo come su comida, "¡se llevaron a mi perro!", etc.). Contexto después. Giro final feliz o gracioso. 9 a 11 tomas, 14 a 21 s.
+- Temas: rescates, abandono con final feliz, misterios caseros, malentendidos graciosos, perros héroes. Nada de violencia gráfica, nada de entrenamiento canino ni Apapacho. Personajes y historias 100 % originales (no copiar personajes de otras cuentas ni de marcas).
+- No repitas historias: ya usadas → poste, monstruo, vecina, pared, caja, robo, calcetines, ventana, gordo, escapa, globos, feo, tresdias, bebe, tarea, cadena, viejito, veinte, escuela, intruso. Añade las nuevas a `temas_usados.txt`.
+- Sube los mp4 a una carpeta NUEVA `videos/toonN/` y programa en Metricool con este texto: "<título con emoji>\n\nMíralo hasta el final 👀 ¿Qué hubieras hecho tú?\n\n📩 Mándaselo a alguien que ame a los perros\n👉 Síguenos: una historia de perritos nueva cada día 🐾\n\n#perros #historiasdeperros #perrosdeinstagram #adoptanocompres #todosobretuperro", firstComment "¿Quieren parte 2? 👇", REEL, isAiGenerated true, videoCoverMilliseconds 300.
+- Si una historia tiene muchos comentarios pidiendo parte 2, haz la parte 2.
