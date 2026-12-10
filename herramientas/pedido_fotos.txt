@@ -1,5 +1,2 @@
-Xoloitzcuintli|xolo-b|50|xoloitzcuintli dog
-Mexican Hairless Dog|xolo-c|50|mexican hairless dog
-Miniature Schnauzers|schnauzer-b|40|zwergschnauzer
-Standard Schnauzer|schnauzer-c|30|standard schnauzer dog
-Great Danes|gran-danes-b|40|deutsche dogge
+Colima dogs|xolo-d|30|colima dog ceramic figure
+Xoloitzcuintle puppies|xolo-e|30|xolo perro sin pelo mexicano
