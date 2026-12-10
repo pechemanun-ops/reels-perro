@@ -1,4 +1,2 @@
-Pomeranian (dog) puppies|pomerania-b|40|pomeranian dog puppy
-Pomeranians in art|pomerania-c|25|pomeranian dog orange
-Malinois puppies|malinois-b|30|belgian malinois police dog
-Belgian Malinois in military service|malinois-c|30|belgian malinois military working dog
+Zwergspitz|pomerania-d|40|zwergspitz pomeranian
+Pomeranian dogs|pomerania-e|40|pomeranian spitz dog portrait
