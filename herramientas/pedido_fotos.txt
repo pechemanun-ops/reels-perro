@@ -1,2 +1,6 @@
-Zwergspitz|pomerania-d|40|zwergspitz pomeranian
-Pomeranian dogs|pomerania-e|40|pomeranian spitz dog portrait
+Xoloitzcuintle|xolo|60|xoloitzcuintle dog
+Miniature Schnauzer|schnauzer|60|miniature schnauzer dog
+Great Dane|gran-danes|60|great dane dog
+Pembroke Welsh Corgi|corgi|60|pembroke welsh corgi dog
+Cocker Spaniel|cocker|60|cocker spaniel dog
+English Cocker Spaniel|cocker-b|40|english cocker spaniel
