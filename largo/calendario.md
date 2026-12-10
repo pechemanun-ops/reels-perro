@@ -30,7 +30,7 @@ Formato | slug | raza | categoría de Commons sugerida | hora
 - antes | 19_yorkshire | Yorkshire Terrier | Yorkshire Terrier | 16:30
 - historia | 20_malinois | Pastor Belga Malinois (perros militares y policías) | Malinois | 18:00
 
-## Día 5 — viernes 11 dic
+## Día 5 — viernes 11 dic — HECHO (programado el 10 dic)
 - historia | 21_xolo | Xoloitzcuintle (historia mexica) | Xoloitzcuintle | 10:00
 - datos | 22_schnauzer | Schnauzer | Miniature Schnauzer | 13:00
 - documental | 23_gran-danes | Gran Danés | Great Dane | 15:00
