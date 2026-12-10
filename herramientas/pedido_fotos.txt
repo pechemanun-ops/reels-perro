@@ -1,6 +1,5 @@
-Xoloitzcuintle|xolo|60|xoloitzcuintle dog
-Miniature Schnauzer|schnauzer|60|miniature schnauzer dog
-Great Dane|gran-danes|60|great dane dog
-Pembroke Welsh Corgi|corgi|60|pembroke welsh corgi dog
-Cocker Spaniel|cocker|60|cocker spaniel dog
-English Cocker Spaniel|cocker-b|40|english cocker spaniel
+Xoloitzcuintli|xolo-b|50|xoloitzcuintli dog
+Mexican Hairless Dog|xolo-c|50|mexican hairless dog
+Miniature Schnauzers|schnauzer-b|40|zwergschnauzer
+Standard Schnauzer|schnauzer-c|30|standard schnauzer dog
+Great Danes|gran-danes-b|40|deutsche dogge
