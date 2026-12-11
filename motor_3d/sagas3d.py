@@ -138,10 +138,10 @@ dict(slug="carretera3", badge=B(3), gancho="LO ABANDONARON EN LA CARRETERA", cla
 ]),
 # ================= REGRESÓ =================
 dict(slug="regreso1", badge=B(1), gancho="VOLVIÓ DESPUÉS DE 1 AÑO CON UN MENSAJE", clave=("año", "ayuda", "collar", "puerta"), titulo="Mi perro volvió después de 1 año con un mensaje 📩", tomas=[
-    ("Perdí a mi perro hace un año. Ayer tocaron la puerta.", "f", dict(lugar="sala", noche=True, a=[P(x=0, y=0, ang=-45, cara="triste", **ANA)], txt="SE BUSCA")),
-    ("¿Quién es?", "f", cerca("sala", P(x=0, y=0, ang=-90, cara="sorpresa", **ANA), noche=True)),
+    ("Perdí a mi perro hace un año.", "f", dict(lugar="sala", noche=True, a=[P(x=0, y=0, ang=-45, cara="triste", **ANA)], txt="SE BUSCA")),
+    ("Ayer, alguien tocó la puerta.", "f", cerca("sala", P(x=0, y=0, ang=-90, cara="sorpresa", **ANA), noche=True)),
     ("¡Era él!", "f", dict(lugar="fachada", noche=True, a=[D(x=2.6, y=-1.0, ang=-45, brinco=1, cara="feliz", collar=(0.85, 0.15, 0.15), **CHIHU), P(x=1.2, y=0.6, ang=-30, cara="feliz", brazos="arriba", **ANA)], fx=("chispas",))),
-    ("Pero estaba flaquito y traía algo en el collar.", "f", cerca("fachada", D(x=0, y=0, ang=-90, cara="triste", collar=(0.85, 0.15, 0.15), gordo=0.75, **CHIHU), noche=True)),
+    ("Estaba flaquito y traía algo en el collar.", "f", cerca("fachada", D(x=0, y=0, ang=-90, cara="triste", collar=(0.85, 0.15, 0.15), gordo=0.75, **CHIHU), noche=True)),
     ("Era un papelito que decía...", "f", dict(lugar="sala", noche=True, cam="cerca", vista="front", a=[P(x=0, y=0, ang=-90, cara="sorpresa", brazos="frente", **ANA)], empuje=0.15)),
     ("¡Ayuda!", "n", dict(lugar="sala", noche=True, a=[P(x=0, y=0, ang=-45, cara="sorpresa", **ANA)], fx=("rojo",), txt="AYUDA", sacude=1)),
 ]),
@@ -169,3 +169,74 @@ for h in SAGAS:
         n = int(h["slug"][-1]) + 1; prev = dict(t[-1][2]); prev["dur"] = 0.9; prev["fx"] = tuple(prev.get("fx", ())) + ("rayas",)
         t.append((f"Parte {'dos' if n == 2 else 'tres'}, mañana.", "m", prev, f"¿QUÉ PASARÁ? PARTE {n} MAÑANA"))
 HISTORIAS = SAGAS
+
+# ---------- escenas extra para llegar a ~25 s ----------
+VEC1 = dict(tipo="m", ropa=(0.4, 0.75, 0.45), piel=2, pelo=(0.05, 0.05, 0.05))
+VEC2 = dict(tipo="h", ropa=(0.85, 0.55, 0.2), piel=0, pelo=(0.5, 0.3, 0.1), gorra=(0.2, 0.6, 0.3))
+EXTRA = {
+ "loteria1": [(1, ("Diez millones de pesos, en un solo boleto.", "m", dict(lugar="sala", a=[P(x=0, y=0, ang=-45, cara="feliz", brazos="arriba", brinco=1, **RAMIRO), D(x=1.8, y=-1.2, ang=-45, brinco=1, cara="feliz", **CHATO)], fx=("chispas",)))),
+              (3, ("Fui por mi celular para avisarle a mi familia.", "m", dict(lugar="cocina", a=[P(x=-2, y=-1, ang=0, camina=1, dx=3, cara="feliz", **RAMIRO)]))),
+              (7, ("Le abrí la boca, pero ya no había nada.", "m", cerca("sala", D(x=0, y=0, ang=-90, cara="sorpresa", **CHATO)))),
+              (8, ("Solo quedó un pedacito de papel en el piso.", "m", dict(lugar="sala", cam="medio", piso=(0.62, 0.45, 0.3), a=[O("boleto", 0, 0, z=0.05, s=0.4), D(x=-1.8, y=0.5, ang=-30, cara="feliz", **CHATO)], empuje=0.2)))],
+ "loteria2": [(3, ("Le tomaron una radiografía.", "m", dict(lugar="vet", a=[O("mesa", 0.5, 1.5, col=(0.75, 0.78, 0.82)), D(x=0.3, y=1.5, z=1.6, ang=-30, s=0.45, cara="triste", **CHATO), P(x=2.6, y=-0.2, ang=150, **VETE)]))),
+              (4, ("¡Y ahí estaba el boleto!", "m", cerca("vet", D(x=0, y=0, ang=-90, cara="sorpresa", **CHATO), fx=("rayas",), txt="RAYOS X: BOLETO"))),
+              (6, ("Pasaron las horas y nada.", "m", dict(lugar="sala", noche=True, a=[P(x=-1, y=0.5, ang=-30, cara="triste", **RAMIRO), D(x=1.5, y=-1, ang=-45, cara="cerrados", mueve=0, **CHATO)], txt="4:00 AM"))),
+              (9, ("Doña Chela es la vecina más envidiosa de la cuadra.", "f", dict(lugar="fachada", a=[P(x=2.5, y=-0.5, ang=-45, cara="malo", brazos="jarra", **CHELA)])))],
+ "loteria3": [(2, ("Le ofrecí la mitad del premio.", "m", cerca("fachada", P(x=0, y=0, ang=-90, cara="triste", brazos="frente", **RAMIRO), txt="50%"))),
+              (3, ("Y me cerró la puerta en la cara.", "f", dict(lugar="fachada", a=[P(x=2.6, y=0.5, ang=-120, cara="malo", **CHELA), P(x=0.5, y=-1.5, ang=60, cara="sorpresa", **RAMIRO)], sacude=1))),
+              (7, ("Doña Chela se puso a llorar.", "f", cerca("sala2", P(x=0, y=0, ang=-90, cara="triste", **CHELA)))),
+              (8, ("Ese perro le recordó al suyo, que se perdió hace años.", "f", dict(lugar="sala2", a=[P(x=0, y=0.5, ang=-45, cara="triste", **CHELA), D(x=1.6, y=-1, ang=-45, cara="feliz", **CHATO)], fx=("corazones",))))],
+ "cama1": [(2, ("Cada noche se oyen rasguños.", "m", dict(lugar="recamara", noche=True, a=[("monstruo", 0.3, -0.6, dict(s=0.5, ang=-30))], fx=("linterna",), sacude=1))),
+           (3, ("Y la comida de mi perro desaparece.", "m", dict(lugar="cocina", noche=True, a=[O("plato", 0.5, -0.5), D(x=-1.5, y=-0.5, ang=0, cara="triste", **HUSKY)]))),
+           (6, ("Escuché un gruñido horrible.", "m", dict(lugar="recamara", noche=True, a=[("monstruo", 0.3, -0.6, dict(s=0.75, ang=-30))], fx=("linterna", "rayas"), sacude=1))),
+           (7, ("Después, silencio.", "m", dict(lugar="recamara", noche=True, a=[], dur=1.3)))],
+ "cama2": [(2, ("Me temblaban las manos.", "m", cerca("recamara", P(x=0, y=0, ang=-90, cara="sorpresa", brazos="frente", tiembla=1, **TONO), noche=True, fx=("linterna",)))),
+           (5, ("Y unos dientes enormes.", "m", dict(lugar="recamara", noche=True, cam="cerca", vista="front", a=[("monstruo", 0, 0, dict(s=1.0, ang=-90))], empuje=0.3))),
+           (6, ("Mi perro no aparecía por ningún lado.", "m", dict(lugar="recamara", noche=True, a=[P(x=1, y=-1, ang=-45, cara="triste", **TONO)]))),
+           (8, ("Papá llegó corriendo.", "m", dict(lugar="recamara", noche=True, a=[P(x=4, y=-2.5, ang=150, camina=1, dx=-2, cara="sorpresa", **PAPA)])))],
+ "cama3": [(3, ("Estaba flaquito y temblando de frío.", "m", cerca("recamara", D(x=0, y=0, ang=-90, cara="triste", tiembla=1, gordo=0.75, **LODO)))),
+           (4, ("Lo que brillaba eran sus ojitos con la luz.", "m", cerca("recamara", D(x=0, y=0, ang=-90, cara="sorpresa", **LODO), fx=("chispas",)))),
+           (7, ("Le compartía su comida cada noche.", "m", dict(lugar="cocina", noche=True, a=[O("plato", 0.5, -0.3), D(x=-1.0, y=0.6, ang=-30, cara="feliz", **HUSKY), D(x=1.6, y=-1.4, ang=150, s=0.5, cara="feliz", **LODO)]))),
+           (8, ("Papá dijo: se queda con nosotros.", "m", cerca("recamara", P(x=0, y=0, ang=-90, cara="feliz", brazos="arriba", **PAPA), fx=("corazones",))))],
+ "junta1": [(2, ("Era la junta más importante del año.", "m", dict(lugar="oficina", a=[P(x=1.6, y=1.8, ang=180, **BETO)], txt="20 PERSONAS VIENDO"))),
+            (3, ("Estaba presentando su gran proyecto.", "m", cerca("oficina", P(x=0, y=0, ang=-90, cara="feliz", brazos="frente", **BETO)))),
+            (6, ("Los de corazoncitos rosas.", "m", dict(lugar="oficina", cam="medio", piso=(0.5, 0.52, 0.58), a=[O("calzon", 0, 0, z=0.5, s=1.8)], fx=("chispas",), empuje=0.2))),
+            (7, ("Y mi papá ni se había dado cuenta.", "m", dict(lugar="oficina", a=[P(x=1.6, y=1.8, ang=180, **BETO), D(x=-1.0, y=-1.0, ang=-30, cara="feliz", **DALMA), O("calzon", 0.4, -1.0, z=1.4, s=0.8)])))],
+ "junta2": [(2, ("Todos en la junta se quedaron callados.", "m", cerca("oficina", P(x=0, y=0, ang=-90, cara="sorpresa", **BETO), txt="SILENCIO"))),
+            (4, ("Tiró la silla, el café y la lámpara.", "m", dict(lugar="sala", a=[P(x=-1, y=-1, ang=180, camina=1, dx=-2, cara="grita", brazos="arriba", **BETO)], fx=("rayas",), sacude=1))),
+            (5, ("Y el perro creía que era un juego.", "m", cerca("sala", D(x=0, y=0, ang=-90, cara="feliz", brinco=1, **DALMA)))),
+            (8, ("Los vecinos salieron a ver.", "m", dict(lugar="calle", a=[P(x=-1.5, y=1.8, ang=-45, cara="sorpresa", **VEC1), P(x=1.5, y=1.8, ang=-45, cara="feliz", brazos="apunta", **VEC2), D(x=0, y=-1.5, ang=0, camina=1, dx=3, **DALMA), O("calzon", 1.4, -1.5, z=1.4, dx=3, s=0.8)])))],
+ "junta3": [(2, ("Pensó que lo iban a correr.", "m", cerca("fachada", P(x=0, y=0, ang=-90, cara="triste", **BETO), fx=("rojo",)))),
+            (5, ("Él tuvo un dálmata igualito cuando era niño.", "n", dict(lugar="sala2", a=[P(x=0, y=0.5, ang=-45, cara="feliz", **JEFE), D(x=1.6, y=-1, ang=-45, cara="feliz", **DALMA)], fx=("corazones",)))),
+            (6, ("Y lo invitó a pasar a tomar un café.", "n", dict(lugar="sala2", a=[O("mesa", 0, 0), P(x=-1.8, y=0.8, ang=-30, cara="feliz", **JEFE), P(x=1.8, y=-0.8, ang=150, cara="feliz", **BETO)]))),
+            (8, ("Al día siguiente, le dio un aumento.", "m", cerca("oficina", P(x=0, y=0, ang=-90, cara="feliz", brazos="arriba", **BETO), fx=("chispas",), txt="¡AUMENTO!")))],
+ "carretera1": [(2, ("Era su cumpleaños.", "m", cerca("carretera", D(x=0, y=0, ang=-90, cara="triste", mueve=0, **DORADO)))),
+                (3, ("Él pensó que era un juego.", "m", dict(lugar="carretera", a=[D(x=-1.0, y=-2.0, ang=0, cara="feliz", brinco=1, **DORADO)]))),
+                (6, ("Se sentó a esperar a que regresaran.", "m", dict(lugar="carretera", a=[D(x=0, y=-1.8, ang=-30, cara="triste", mueve=0, **DORADO)]))),
+                (7, ("Pero nunca regresaron.", "m", dict(lugar="carretera", noche=True, a=[D(x=0, y=-1.8, ang=-30, cara="triste", mueve=0, **DORADO)])))],
+ "carretera2": [(4, ("Tenía cara de pocos amigos.", "m", cerca("carretera", P(x=0, y=0, ang=-90, cara="enojado", **TRAI), noche=True, fx=("lluvia",)))),
+                (5, ("El perrito se hizo bolita del miedo.", "m", cerca("carretera", D(x=0, y=0, ang=-90, cara="triste", tiembla=1, mueve=0, **DORADO), noche=True, fx=("lluvia",)))),
+                (7, ("Le habló muy bajito.", "m", cerca("carretera", P(x=0, y=0, ang=-90, cara="normal", brazos="carga", **TRAI), noche=True, fx=("lluvia",)))),
+                (8, ("Pero no dijo a dónde se lo llevaba.", "m", dict(lugar="carretera", noche=True, a=[O("trailer", -3, 0, dx=4)], fx=("lluvia",))))],
+ "carretera3": [(2, ("Paraba cada hora para darle agua.", "m", dict(lugar="carretera", noche=True, a=[O("trailer", -3, 0.8), P(x=2.0, y=-1.8, ang=-45, brazos="frente", **TRAI), O("plato", 3.2, -2.6, col=(0.3, 0.6, 0.95)), D(x=4.4, y=-2.6, ang=180, s=0.5, **DORADO)]))),
+                (3, ("Y el perrito dejó de temblar.", "m", cerca("carretera", D(x=0, y=0, ang=-90, cara="normal", **DORADO), noche=True))),
+                (7, ("Su hijo siempre había querido un perro.", "m", cerca("patio", P(x=0, y=0, ang=-90, cara="feliz", **HIJO), fx=("corazones",)))),
+                (8, ("Le pusieron de nombre: Camino.", "m", dict(lugar="patio", a=[P(x=-0.8, y=0.4, ang=-45, cara="feliz", **HIJO), D(x=1.0, y=-0.8, ang=-45, brinco=1, cara="feliz", **DORADO)], txt="CAMINO", fx=("corazones",))))],
+ "regreso1": [(1, ("Lo busqué por todas partes.", "f", dict(lugar="calle", a=[P(x=-3, y=-1, ang=0, camina=1, dx=5, cara="triste", **ANA)]))),
+              (2, ("Pegué carteles en toda la colonia.", "f", dict(lugar="fachada", a=[P(x=2.8, y=-0.5, ang=-45, cara="triste", brazos="frente", **ANA)], txt="SE BUSCA"))),
+              (5, ("Lo abracé y no lo podía creer.", "f", cerca("fachada", P(x=0, y=0, ang=-90, cara="feliz", brazos="carga", **ANA), noche=True, fx=("corazones",)))),
+              (6, ("Pero algo andaba mal.", "f", cerca("fachada", P(x=0, y=0, ang=-90, cara="sorpresa", **ANA), noche=True)))],
+ "regreso2": [(2, ("Quería que lo siguiera.", "f", cerca("fachada", D(x=0, y=0, ang=-90, brinco=1, collar=(0.85, 0.15, 0.15), **CHIHU), noche=True))),
+              (4, ("Caminamos casi una hora.", "f", dict(lugar="bosque", noche=True, a=[D(x=-1, y=-1.5, ang=10, camina=1, dx=2, **CHIHU), P(x=-2.5, y=-1.5, ang=10, camina=1, dx=2, cara="triste", **ANA)], txt="1 HORA"))),
+              (5, ("Ya casi no se veía nada.", "f", dict(lugar="bosque", noche=True, a=[P(x=0, y=-1.5, ang=-30, cara="sorpresa", **ANA)], fx=("linterna",)))),
+              (8, ("Se escuchaba una voz muy débil.", "m", dict(lugar="interior", a=[], fx=("linterna",))))],
+ "regreso3": [(3, ("Se lo llevaron al hospital.", "f", dict(lugar="calle", a=[O("ambulancia", -4, -1.2, dx=7)], fx=("rayas",)))),
+              (4, ("Yo me fui con él, con mi perro en brazos.", "f", cerca("hospital", P(x=0, y=0, ang=-90, cara="triste", brazos="carga", **ANA)))),
+              (6, ("Vivía solo en el bosque.", "m", dict(lugar="cabana", a=[P(x=2.5, y=-1.5, ang=-45, cara="triste", **TOMAS)]))),
+              (7, ("Encontró a mi perro herido hace un año, y lo curó.", "m", dict(lugar="interior", a=[P(x=0.2, y=0.3, ang=-45, cara="feliz", **TOMAS), D(x=1.8, y=-1.2, ang=-45, cara="triste", **CHIHU)])))],
+}
+for h in SAGAS:
+    t = h["tomas"]; fin = t.pop() if not h["slug"].endswith("3") else None
+    for pos, sh in EXTRA.get(h["slug"], []): t.insert(pos, sh)
+    if fin: t.append(fin)
+    h["meta"] = 25.0

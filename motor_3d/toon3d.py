@@ -344,13 +344,17 @@ def cargar(ruta):
 def render(h, out, prev=False, tag="a"):
     from kokoro_onnx import Kokoro
     KK = os.path.expanduser("~/kokoro"); kk = Kokoro(f"{KK}/kokoro.onnx", f"{KK}/voices.bin")
-    SR = 24000; pista, segs, t0 = [], [], 0.0
+    SR = 24000; pista, segs, t0 = [], [], 0.0; clips = []
     for it in h["tomas"]:
-        txt, q = it[0], it[1]; dmin = it[2].get("dur", 1.0)
+        txt, q = it[0], it[1]
         if txt:
-            a, SR = kk.create(txt, voice=toon.VOCES[q], speed=1.22, lang="es"); a = np.asarray(a, np.float32)
+            a, SR = kk.create(txt, voice=toon.VOCES[q], speed=1.12, lang="es"); a = np.asarray(a, np.float32)
         else: a = np.zeros(1, np.float32)
-        dur = max(len(a) / SR + 0.08, dmin); segs.append((t0, dur)); t0 += dur
+        clips.append(a)
+    base = [max(len(a) / SR + 0.1, it[2].get("dur", 1.0)) for a, it in zip(clips, h["tomas"])]
+    extra = max(0.0, min(0.7, (h.get("meta", 25.0) - sum(base)) / len(base)))
+    for a, b in zip(clips, base):
+        dur = b + extra; segs.append((t0, dur)); t0 += dur
         pista.append(np.concatenate([a, np.zeros(int(dur * SR) - len(a), np.float32)]))
     voz = np.concatenate(pista); n = len(voz); rng = np.random.default_rng(3); mix = voz.copy()
     for (s0, du), it in zip(segs, h["tomas"]):

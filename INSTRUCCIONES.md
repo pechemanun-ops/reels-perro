@@ -76,3 +76,4 @@ Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo ca
 - Lugares disponibles: calle, carretera, sala, sala2, cocina, recamara, patio, vet, oficina, banco, bosque, cabana, interior, fachada, hospital, bano (con noche=True).
 - Cámaras: iso (lugar completo), medio, cerca (vista front = cara). Efectos 2D: lluvia, rayas, corazones, chispas, nocturna, linterna, rojo; sacude, empuje; txt = cartel.
 - REGLA: cada saga con personajes PROPIOS (no repetir la misma niña/señor en varias sagas). Usar muchos lugares distintos por parte.
+- 10 dic: duración oficial 25 s por parte (toon3d.py rellena hasta 'meta' = 25).
