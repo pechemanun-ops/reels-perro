@@ -390,9 +390,9 @@ def render(h, out, prev=False, tag="a"):
             a, SR = kk.create(txt, voice=toon.VOCES[q], speed=1.12, lang="es"); a = np.asarray(a, np.float32)
         else: a = np.zeros(1, np.float32)
         clips.append(a)
-    base = [max(len(a) / SR + 0.1, it[2].get("dur", 1.0)) for a, it in zip(clips, h["tomas"])]
-    extra = max(0.0, min(0.7, (h.get("meta", 25.0) - sum(base)) / len(base)))
-    for a, b in zip(clips, base):
+    bases = [max(len(a) / SR + 0.1, it[2].get("dur", 1.0)) for a, it in zip(clips, h["tomas"])]
+    extra = max(0.0, min(0.7, (h.get("meta", 25.0) - sum(bases)) / len(bases)))
+    for a, b in zip(clips, bases):
         dur = b + extra; segs.append((t0, dur)); t0 += dur
         pista.append(np.concatenate([a, np.zeros(int(dur * SR) - len(a), np.float32)]))
     voz = np.concatenate(pista); n = len(voz); rng = np.random.default_rng(3); mix = voz.copy()
