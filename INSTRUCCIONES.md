@@ -77,3 +77,9 @@ Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo ca
 - Cámaras: iso (lugar completo), medio, cerca (vista front = cara). Efectos 2D: lluvia, rayas, corazones, chispas, nocturna, linterna, rojo; sacude, empuje; txt = cartel.
 - REGLA: cada saga con personajes PROPIOS (no repetir la misma niña/señor en varias sagas). Usar muchos lugares distintos por parte.
 - 10 dic: duración oficial 25 s por parte (toon3d.py rellena hasta 'meta' = 25).
+
+## ESCENARIOS 3D DETALLADOS (10 dic 2026, noche)
+- Guardados en `motor_3d/escenarios/`: barrio.py (barrio completo + fachada), cocina.py, cuartos.py (sala, bano, recamara).
+- toon3d.py los usa automáticamente para los lugares calle, fachada, sala, sala2, cocina, bano, recamara. Exporta ESCENARIOS=<ruta a motor_3d/escenarios>.
+- CÁMARA: los planos "iso" se renderizan a 2048 px y la cámara recorta en vertical siguiendo a los personajes, con acercamiento lento (zoom por lugar en `componer`). Render a 10 fps, cámara a 30 fps.
+- Las mesas/muebles ocupan espacio: en cocina la mesa está en (3.0,-2.2); en sala la mesa de centro en (0.2,2.3) y el sillón en y≈4. Pon a los personajes en x -3..2, y -3..1.

@@ -5,7 +5,7 @@ import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import toon
-W, H, FPS, RF = 1080, 1920, 30, 15
+W, H, FPS, RF = 1080, 1920, 30, 10
 SC = os.environ.get("SCULTA", "/tmp/sc/node_modules/.bin/sculta")
 FUENTE = toon.FUENTE
 K = (0.08, 0.08, 0.1)
@@ -180,8 +180,27 @@ def objeto(E, k, x, y, z=0, s=1.0, ang=0, t=0.0, col=None):
         E.add(f"sphere({P(0.3)})", (1, 0.95, 0.7), emis=(1, 0.9, 0.6), lz=P(0.3), **A)
 
 # ---------------- lugares ----------------
-def lugar(E, nombre, noche=False, cam="iso"):
+DET = os.environ.get("ESCENARIOS", "/home/claude/barrio")
+def lugar(E, nombre, noche=False, cam="iso", t=0.0):
     """Devuelve (color de fondo arriba, color de fondo abajo)."""
+    if DET not in sys.path: sys.path.insert(0, DET)
+    if nombre in ("sala", "sala2"):
+        import cuartos; cuartos.sala(E, t, gente=False, alt=(nombre == "sala2"))
+        return ((0.12, 0.12, 0.25), (0.22, 0.2, 0.3)) if noche else ((0.98, 0.9, 0.78), (0.95, 0.8, 0.65))
+    if nombre == "cocina":
+        import cocina; cocina.cocina(E, t, gente=False)
+        return ((0.12, 0.12, 0.25), (0.22, 0.2, 0.3)) if noche else ((0.98, 0.9, 0.78), (0.95, 0.8, 0.65))
+    if nombre == "bano":
+        import cuartos; cuartos.bano(E, t, gente=False); return ((0.85, 0.95, 1), (0.7, 0.85, 0.95))
+    if nombre == "recamara":
+        import cuartos; cuartos.recamara(E, t, gente=False)
+        return ((0.05, 0.06, 0.14), (0.1, 0.12, 0.22)) if noche else ((0.85, 0.88, 1), (0.75, 0.75, 0.95))
+    if nombre == "calle":
+        import barrio; barrio.barrio(E, t, gente=False)
+        return ((0.06, 0.08, 0.18), (0.15, 0.18, 0.3)) if noche else ((0.45, 0.7, 0.98), (0.9, 0.95, 1.0))
+    if nombre == "fachada":
+        import barrio; barrio.fachada(E, t, noche)
+        return ((0.06, 0.08, 0.18), (0.15, 0.18, 0.3)) if noche else ((0.45, 0.7, 0.98), (0.9, 0.95, 1.0))
     ven = (0.95, 0.85, 0.45) if noche else (0.65, 0.82, 0.95)
     vem = (1, 0.85, 0.4) if noche else None
     def piso(c, w=11, d=8): E.add(f"box({w},{d},0.2)", c, lz=-0.1)
@@ -268,12 +287,13 @@ def lugar(E, nombre, noche=False, cam="iso"):
 def escena3d(spec, q, lt):
     """spec: lugar, noche, cam ('iso'|'front'|'cerca'|'medio'), a: lista de actores."""
     E = Esc(); cam = spec.get("cam", "iso")
+    pos = []
     if cam in ("cerca", "medio"):
         fondo = lugar(Esc(), spec["lugar"], spec.get("noche", False))
         fc = spec.get("piso", (0.5, 0.5, 0.5))
         if cam == "medio": E.add("box(7,5,0.15)", fc, lz=-0.08)
     else:
-        fondo = lugar(E, spec["lugar"], spec.get("noche", False))
+        fondo = lugar(E, spec["lugar"], spec.get("noche", False), t=lt)
     for it in spec.get("a", []):
         k, x, y = it[0], it[1], it[2]; kw = dict(it[3]) if len(it) > 3 else {}
         dx, dy, dz = kw.pop("dx", 0), kw.pop("dy", 0), kw.pop("dz", 0)
@@ -281,6 +301,7 @@ def escena3d(spec, q, lt):
         if kw.pop("brinco", 0): z += abs(math.sin(lt * 9)) * kw.get("s", 0.6) * 0.8
         if kw.pop("tiembla", 0): x += 0.05 * math.sin(lt * 50)
         if kw.pop("camina", 0): kw["paso"] = lt * 11
+        if k in ("perro", "persona", "monstruo") or not pos: pos.append((x, y, z + (1.6 if k == "persona" else 0.9) * kw.get("s", 1.0 if k != "perro" else 0.6)))
         if k == "perro":
             if kw.pop("mueve", 1): kw.setdefault("cola", lt * 14)
             perro(E, x, y, z, **kw)
@@ -288,15 +309,33 @@ def escena3d(spec, q, lt):
         elif k == "monstruo": monstruo(E, x, y, z, t=lt, **kw)
         else: objeto(E, k, x, y, z, t=lt, **kw)
     view = spec.get("vista", "iso" if cam != "frente" else "front")
-    return E.L, view, fondo
+    return E.L, view, fondo, pos
 
-def render3d(code, view, out, tmp):
+_PROY = {}
+def proyeccion(nombre, noche, tmp):
+    key = (nombre, noche)
+    if key in _PROY: return _PROY[key]
+    E = Esc(); lugar(E, nombre, noche)
+    pts = [(0, 0, 0), (4, 0, 0), (0, 4, 0), (0, 0, 4)]
+    cols = [(1, 0, 1), (0, 1, 1), (1, 1, 0), (1, 0.5, 0)]
+    for (px, py, pz), c in zip(pts, cols): E.L.append(f"mk{px}{py}{pz} = sphere(0.35) | move({px},{py},{pz + 0.5}) | mat('mk{px}{py}{pz}',color={c}, emissive={c}, emissive_strength=6.0)")
+    open(tmp, "w").write("\n".join(E.L))
+    subprocess.run([SC, "eval", "--scene", "--no-strict", "--render", tmp + ".png", "--view", "iso", "--size", "2048", tmp], capture_output=True, text=True)
+    a = np.asarray(Image.open(tmp + ".png").convert("RGB")).astype(int); res = []
+    for c in cols:
+        tgt = np.array(c) * 255; d = np.abs(a - tgt).sum(2); ys, xs = np.nonzero(d < 90)
+        if len(xs) < 5: ys, xs = np.unravel_index(np.argsort(d, None)[:40], d.shape)
+        res.append((xs.mean(), ys.mean()))
+    O = np.array(res[0]); X = (np.array(res[1]) - O) / 4; Y = (np.array(res[2]) - O) / 4; Z = (np.array(res[3]) - O) / 4
+    O = O - Z * 0.5; _PROY[key] = (O, X, Y, Z); return _PROY[key]
+
+def render3d(code, view, out, tmp, size=1080):
     open(tmp, "w").write("\n".join(code))
-    r = subprocess.run([SC, "eval", "--scene", "--no-strict", "--render", out, "--view", view, "--size", "1080", tmp], capture_output=True, text=True)
+    r = subprocess.run([SC, "eval", "--scene", "--no-strict", "--render", out, "--view", view, "--size", str(size), tmp], capture_output=True, text=True)
     if r.returncode not in (0, 3): raise SystemExit(r.stdout[-1500:] + r.stderr[-800:])
     a = np.asarray(Image.open(out).convert("RGB")).copy()
     bg = np.maximum(a[:, 2:6].astype(int).mean(1), a[:, -6:-2].astype(int).mean(1))[:, None, :]
-    a[:40, :160] = bg[:40].astype(np.uint8); d = np.abs(a.astype(int) - bg).sum(2)
+    a[:int(40 * size / 1080), :int(160 * size / 1080)] = bg[:int(40 * size / 1080)].astype(np.uint8); d = np.abs(a.astype(int) - bg).sum(2)
     m = Image.fromarray(((d > 16) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1))
     return Image.fromarray(a), m
 
@@ -374,32 +413,56 @@ def render(h, out, prev=False, tag="a"):
         c.save(out); return t0
     pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", out], stdin=subprocess.PIPE)
-    last = None
+    last = None; lastk = -1
     for f in range(int(t0 * FPS)):
         tt = f / FPS; k = max(j for j, (s0, _) in enumerate(segs) if s0 <= tt + 1e-9); lt = tt - segs[k][0]
-        if f % (FPS // RF) == 0 or last is None:
-            fr = cuadro(h, h["tomas"][k], min(1, lt / segs[k][1]), lt, k, tag)
-            if lt < 0.07: fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), 0.35)
-            last = fr.tobytes()
-        pr.stdin.write(last)
+        q = min(1, lt / segs[k][1])
+        if f % (FPS // RF) == 0 or last is None or k != lastk:
+            b = base(h, h["tomas"][k], q, lt, k, tag); last = True; lastk = k
+        fr = componer(h, h["tomas"][k], b, q, lt, k)
+        if lt < 0.07: fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), 0.35)
+        pr.stdin.write(fr.tobytes())
     pr.stdin.close(); pr.wait(); return t0
 
-def cuadro(h, it, q, lt, k, tag):
-    spec = it[2]; code, view, fondo = escena3d(spec, q, lt)
+GRANDE = ("sala", "sala2", "cocina", "bano", "recamara", "calle", "fachada", "carretera", "patio", "vet", "oficina", "banco", "bosque", "cabana", "interior", "hospital")
+def base(h, it, q, lt, k, tag):
+    spec = it[2]; cam = spec.get("cam", "iso")
+    code, view, fondo, pos = escena3d(spec, q, lt)
+    if cam == "iso" and spec["lugar"] in GRANDE:
+        img, mask = render3d(code, "iso", f"f_{tag}.png", f"t_{tag}.sculta", 2048)
+        S = img.size[0]; bg = degradado(*fondo).resize((S, S)); bg.paste(img, (0, 0), mask)
+        O, X, Y, Z = proyeccion(spec["lugar"], spec.get("noche", False), f"p_{tag}.sculta")
+        if pos: fx_, fy_ = np.mean([O + X * p[0] + Y * p[1] + Z * p[2] for p in pos], 0)
+        else: fx_, fy_ = O + Z * 1.0
+        return dict(tipo="grande", img=bg, foco=(fx_, fy_), fondo=fondo)
     img, mask = render3d(code, view, f"f_{tag}.png", f"t_{tag}.sculta")
-    fr = degradado(*fondo); sh = spec.get("sacude", 0)
+    return dict(tipo="chico", img=img, mask=mask, fondo=fondo)
+
+def componer(h, it, b, q, lt, k):
+    spec = it[2]; sh = spec.get("sacude", 0)
     off = (int(sh * 14 * math.sin(lt * 60)), int(sh * 10 * math.cos(lt * 47)))
-    cam = spec.get("cam", "iso"); zd = {"cerca": 1.55, "medio": 1.15}.get(cam, 1.3)
-    zm = spec.get("zoom", zd) * (1 + spec.get("empuje", 0.0) * q)
-    if abs(zm - 1) > 1e-3:
+    if b["tipo"] == "grande":
+        img = b["img"]; S = img.size[0]; zoom = {"calle": 0.22, "fachada": 0.42}.get(spec["lugar"], 0.56)
+        cw = S * zoom * (1.06 - 0.12 * q) / (1 + spec.get("empuje", 0.0) * q); ch = cw * H / W
+        fx_, fy_ = b["foco"]; cx = fx_ + off[0] * cw / W; cy = fy_ - ch * 0.08 + off[1] * cw / W
+        cx = min(max(cx, cw / 2), S - cw / 2); cy = min(max(cy, ch / 2), S - ch / 2) if ch < S else S / 2
+        fr = img.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2))).resize((W, H), Image.BILINEAR)
+        if spec.get("noche") and spec["lugar"] in ("sala", "sala2", "cocina", "recamara", "bano"):
+            fr = Image.blend(fr, Image.new("RGB", (W, H), (10, 15, 45)), 0.45)
+    else:
+        fr = degradado(*b["fondo"]); img, mask = b["img"], b["mask"]
+        cam = spec.get("cam", "iso"); zd = {"cerca": 1.55, "medio": 1.15}.get(cam, 1.3)
+        zm = spec.get("zoom", zd) * (1 + spec.get("empuje", 0.0) * q) * (1 + 0.06 * q)
         sz = int(1080 * zm); img = img.resize((sz, sz)); mask = mask.resize((sz, sz))
         y0 = 470 if cam == "cerca" else 560 + (1080 - sz) // 2
         fr.paste(img, ((W - sz) // 2 + off[0], y0 + off[1]), mask)
-    else: fr.paste(img, (off[0], 560 + off[1]), mask)
     fr = fx2d(fr, spec.get("fx", ()), lt, k)
     if spec.get("txt"): cartel(fr, spec["txt"], q)
     d = ImageDraw.Draw(fr); toon.badge(d, h, it[3] if len(it) > 3 else (it[0] or "").upper())
     return fr
+
+def cuadro(h, it, q, lt, k, tag):
+    return componer(h, it, base(h, it, q, lt, k, tag), q, lt, k)
 
 if __name__ == "__main__":
     mod = cargar(sys.argv[1]); slugs = sys.argv[2].split(","); prev = "--prev" in sys.argv
