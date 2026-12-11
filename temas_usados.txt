@@ -61,3 +61,8 @@ saga: cama (monstruo bajo la cama)
 saga: junta (calzones en la junta)
 saga: carretera
 saga: regreso (volvió con mensaje)
+saga: closet (ladrón en el clóset)
+saga: novio (mordió al novio estafador)
+saga: boda (se tragó los anillos)
+saga: ojos (ojos azules de cachorro)
+saga: basenji (perro que no ladra)

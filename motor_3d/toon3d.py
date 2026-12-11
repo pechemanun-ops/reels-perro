@@ -20,7 +20,7 @@ class Esc:
 def oscuro(c, f=0.7): return tuple(v * f for v in c)
 
 # ---------------- personajes ----------------
-def perro(E, x, y, z=0, s=0.6, ang=0, c=(0.85, 0.6, 0.3), c2=None, orejas="caidas", cara="normal", paso=None, cola=0.0, cab=0.0, manchas=False, collar=None, gordo=1.0):
+def perro(E, x, y, z=0, s=0.6, ang=0, c=(0.85, 0.6, 0.3), c2=None, orejas="caidas", cara="normal", paso=None, cola=0.0, cab=0.0, manchas=False, collar=None, gordo=1.0, ojos=None):
     P = lambda v: v * s; A = dict(x=x, y=y, z=z, ang=ang)
     c2 = c2 or oscuro(c, 0.65)
     E.add(f"sphere({P(1.0)}) | scale({1.5*gordo:.2f},{0.9*gordo:.2f},0.9)", c, lz=P(1.25), **A)
@@ -37,7 +37,8 @@ def perro(E, x, y, z=0, s=0.6, ang=0, c=(0.85, 0.6, 0.3), c2=None, orejas="caida
     E.add(f"sphere({P(0.13)})", K, lx=P(2.47), lz=hz - P(0.08), **A)
     oz = {"cerrados": 0.15, "triste": 0.6}.get(cara, 1.0); osz = 1.35 if cara == "sorpresa" else 1.0
     for sy in (1, -1):
-        E.add(f"sphere({P(0.12*osz)}) | scale(1,1,{oz})", K, lx=P(1.98), ly=sy * P(0.3), lz=hz + P(0.22), **A)
+        if ojos: E.add(f"sphere({P(0.13*osz)}) | scale(1,1,{oz})", (0.97, 0.97, 0.97), lx=P(1.93), ly=sy * P(0.3), lz=hz + P(0.22), **A)
+        E.add(f"sphere({P(0.12*osz)}) | scale(1,1,{oz})", ojos or K, lx=P(1.98), ly=sy * P(0.3), lz=hz + P(0.22), **A)
         if orejas == "paradas":
             E.add(f"cone({P(0.3)},{P(0.02)},{P(0.7)})", c2, pre=f" | rot({sy*-15},0,0)", lx=P(1.25), ly=sy * P(0.4), lz=hz + P(0.75), **A)
         else:
