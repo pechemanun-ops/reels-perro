@@ -69,3 +69,10 @@ Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo ca
 - Historias sueltas ya hechas y no publicadas (robo, calcetines, ventana, gordo, escapa, globos, feo, tresdias, bebe, tarea, cadena, viejito, veinte, escuela, intruso) quedan de reserva en videos/toon1/.
 - 10 dic: badge solo "PARTE N" (sin "DE 3"), voz a velocidad 1.25, cierre 0.9 s (videos ~10–16 s).
 - PRIORIDAD: historias que hagan SENTIR (abandono, injusticia, villano, rescate). Datos del 10 dic: "Amarrado a un poste" 719 vistas, "La vecina malvada" 487, "Monstruo" 155, Reels de datos ~115–143.
+
+## DESDE EL 10 DIC 2026 (noche): FORMATO OFICIAL = 3D CON SCULTA
+- Motor: `motor_3d/toon3d.py` + historias en `motor_3d/sagas3d.py`. Necesita Sculta: `npm install sculta-3d` (repo wrong-nebula/sculta) y la variable SCULTA con la ruta a `node_modules/.bin/sculta`.
+- Render: `python3 toon3d.py sagas3d.py slug1,slug2` (vista previa: `--prev`). Salida en final_3d/.
+- Lugares disponibles: calle, carretera, sala, sala2, cocina, recamara, patio, vet, oficina, banco, bosque, cabana, interior, fachada, hospital, bano (con noche=True).
+- Cámaras: iso (lugar completo), medio, cerca (vista front = cara). Efectos 2D: lluvia, rayas, corazones, chispas, nocturna, linterna, rojo; sacude, empuje; txt = cartel.
+- REGLA: cada saga con personajes PROPIOS (no repetir la misma niña/señor en varias sagas). Usar muchos lugares distintos por parte.
