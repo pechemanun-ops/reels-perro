@@ -79,6 +79,7 @@ def senora(d, x, y, s=1.0, cara="enojada", brazos=("abajo", "abajo"), t=0.0, som
     elif cara == "malvada":
         d.chord([x - S(60), my - S(40), x + S(60), my + S(30)], 0, 180, fill=(150, 40, 50), outline=K, width=7)
         d.rectangle([x - S(48), my - S(5), x + S(48), my + S(8)], fill=(255, 255, 255))
+    elif cara == "triste": d.arc([x - S(45), my - S(5), x + S(45), my + S(50)], 200, 340, fill=K, width=9)
     else: d.arc([x - S(50), my - S(40), x + S(50), my + S(20)], 20, 160, fill=K, width=9)
     d.ellipse([x - S(105), cy + S(35), x - S(65), cy + S(60)], fill=(245, 150, 150))
     d.ellipse([x + S(65), cy + S(35), x + S(105), cy + S(60)], fill=(245, 150, 150))

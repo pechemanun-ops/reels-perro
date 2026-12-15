@@ -83,3 +83,7 @@ Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo ca
 - toon3d.py los usa automáticamente para los lugares calle, fachada, sala, sala2, cocina, bano, recamara. Exporta ESCENARIOS=<ruta a motor_3d/escenarios>.
 - CÁMARA: los planos "iso" se renderizan a 2048 px y la cámara recorta en vertical siguiendo a los personajes, con acercamiento lento (zoom por lugar en `componer`). Render a 10 fps, cámara a 30 fps.
 - Las mesas/muebles ocupan espacio: en cocina la mesa está en (3.0,-2.2); en sala la mesa de centro en (0.2,2.3) y el sillón en y≈4. Pon a los personajes en x -3..2, y -3..1.
+
+
+## DESDE EL 14 DIC 2026: REGRESO A HISTORIAS 2D SUELTAS (motor_toon)
+Miguel lo pidio: los Reels 2D de historia (villano/injusticia/rescate) hacian ~1,500 vistas; datos, 3D y sagas ~130. Usa motor_toon/toon.py con historias como motor_toon/historias_s3.py (10 tomas, 14-19 s, gancho fuerte en la toma 1, final feliz). 2 por dia (13:00 y 19:00). Nada de datos, sagas ni 3D salvo que Miguel lo pida.

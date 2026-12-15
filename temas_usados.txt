@@ -66,3 +66,13 @@ saga: novio (mordió al novio estafador)
 saga: boda (se tragó los anillos)
 saga: ojos (ojos azules de cachorro)
 saga: basenji (perro que no ladra)
+toon: regalo
+toon: tienda
+toon: azotea
+toon: despedido
+toon: mudanza
+toon: tripata
+toon: visita
+toon: basura
+toon: parada
+toon: cumple

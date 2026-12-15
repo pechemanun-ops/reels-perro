@@ -221,7 +221,7 @@ def toma(d, spec, lt, dur):
         else:
             br = base[5] if len(base) > 5 else ("abajo", "abajo"); br = (br, br) if isinstance(br, str) else br
             extra = {k: v for k, v in kw.items() if k not in ("dx", "dy", "en", "pop", "brinco")}
-            if nom == "senora": senora(d, x, y, s, {"grita": "grita", "malo": "malvada", "enojado": "enojada", "feliz": "feliz"}.get(cara, "feliz"), br, lt)
+            if nom == "senora": senora(d, x, y, s, {"grita": "grita", "malo": "malvada", "enojado": "enojada", "feliz": "feliz", "triste": "triste", "miedo": "triste", "sorpresa": "normal", "sospecha": "normal", "normal": "normal"}.get(cara, "feliz"), br, lt)
             elif nom == "nina": nina(d, x, y, s, {"malo": "enojada", "enojado": "enojada", "triste": "sorpresa"}.get(cara, cara), br, lt, **extra)
             else: hombre(d, x, y, s, cara, br, lt, **extra)
     fx = spec.get("fx", ())
