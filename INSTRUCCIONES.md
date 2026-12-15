@@ -87,3 +87,5 @@ Miguel pidió que TODOS los Reels de Instagram sean historias animadas estilo ca
 
 ## DESDE EL 14 DIC 2026: REGRESO A HISTORIAS 2D SUELTAS (motor_toon)
 Miguel lo pidio: los Reels 2D de historia (villano/injusticia/rescate) hacian ~1,500 vistas; datos, 3D y sagas ~130. Usa motor_toon/toon.py con historias como motor_toon/historias_s3.py (10 tomas, 14-19 s, gancho fuerte en la toma 1, final feliz). 2 por dia (13:00 y 19:00). Nada de datos, sagas ni 3D salvo que Miguel lo pida.
+
+- 15 dic: PUBLICAR CON BUFFER (Metricool llegó al límite de la cuenta y todo da ERROR). Buffer gratis: máximo 10 programados. Prueba: closet1 y novio1 (3D) el 15 y 17 dic; si superan a las 2D, subir sus partes 2 y 3.
