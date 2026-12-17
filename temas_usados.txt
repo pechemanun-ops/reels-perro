@@ -76,3 +76,11 @@ toon: visita
 toon: basura
 toon: parada
 toon: cumple
+toon: vendo
+toon: frio
+toon: panadero
+toon: camion
+toon: hospital
+toon: tamales
+toon: humo
+toon: operacion
