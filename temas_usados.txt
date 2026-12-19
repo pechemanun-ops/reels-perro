@@ -84,3 +84,13 @@ toon: hospital
 toon: tamales
 toon: humo
 toon: operacion
+toon: cubeta
+toon: nochebuena
+toon: carretera2
+toon: iglesia
+toon: sarnoso
+toon: guia
+toon: taxi
+toon: jubilado
+toon: celular
+toon: torta
