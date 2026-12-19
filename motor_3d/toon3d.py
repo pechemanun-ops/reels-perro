@@ -177,6 +177,19 @@ def objeto(E, k, x, y, z=0, s=1.0, ang=0, t=0.0, col=None):
     elif k == "mesa":
         E.add(f"box({P(2.4)},{P(1.5)},{P(0.12)})", col or (0.6, 0.4, 0.25), lz=P(1.5), **A)
         for dx, dy in ((1, 0.6), (-1, 0.6), (1, -0.6), (-1, -0.6)): E.add(f"cyl({P(0.08)},{P(1.5)})", oscuro(col or (0.6, 0.4, 0.25)), lx=P(dx), ly=P(dy), lz=P(0.75), **A)
+    elif k == "moto":
+        c = col or (0.85, 0.1, 0.1)
+        for dx in (0.9, -0.9): E.add(f"cyl({P(0.45)},{P(0.22)},axis=y)", K, lx=P(dx), lz=P(0.45), **A)
+        E.add(f"box({P(1.6)},{P(0.45)},{P(0.5)})", c, lz=P(0.85), **A); E.add(f"box({P(0.8)},{P(0.5)},{P(0.18)})", K, lx=-P(0.3), lz=P(1.15), **A)
+        E.add(f"cyl({P(0.05)},{P(0.9)},axis=y)", (0.7, 0.7, 0.72), lx=P(0.85), lz=P(1.35), **A)
+        E.add(f"sphere({P(0.15)})", (1, 0.95, 0.7), emis=(1, 0.95, 0.6), lx=P(1.0), lz=P(1.05), **A)
+    elif k == "fuego":
+        for i in range(5):
+            h = 1.2 + 0.35 * math.sin(t * 13 + i * 1.7)
+            E.add(f"cone({P(0.45)},{P(0.02)},{P(h)})", (1, 0.45 + 0.1 * (i % 2), 0.05), emis=(1, 0.4, 0.05), lx=P(0.5 * math.cos(i * 1.3)), ly=P(0.5 * math.sin(i * 1.3)), lz=P(h / 2), **A)
+        E.add(f"cone({P(0.3)},{P(0.02)},{P(0.9)})", (1, 0.9, 0.2), emis=(1, 0.85, 0.2), lz=P(0.45), **A)
+    elif k == "pelota":
+        E.add(f"sphere({P(0.35)})", col or (0.9, 0.1, 0.1), lz=P(0.35), **A)
     elif k == "foco":
         E.add(f"sphere({P(0.3)})", (1, 0.95, 0.7), emis=(1, 0.9, 0.6), lz=P(0.3), **A)
 
@@ -388,7 +401,7 @@ def render(h, out, prev=False, tag="a"):
     for it in h["tomas"]:
         txt, q = it[0], it[1]
         if txt:
-            a, SR = kk.create(txt, voice=toon.VOCES[q], speed=1.12, lang="es"); a = np.asarray(a, np.float32)
+            a, SR = kk.create(txt, voice=toon.VOCES[q], speed=h.get("vel", 1.12), lang="es"); a = np.asarray(a, np.float32)
         else: a = np.zeros(1, np.float32)
         clips.append(a)
     bases = [max(len(a) / SR + 0.1, it[2].get("dur", 1.0)) for a, it in zip(clips, h["tomas"])]

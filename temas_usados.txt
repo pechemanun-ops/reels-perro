@@ -94,3 +94,13 @@ toon: taxi
 toon: jubilado
 toon: celular
 toon: torta
+saga3d: incendio (perro despertó a la dueña; olfato PBS)
+saga3d: mentira (sabe cuando alguien miente; Kioto 34 perros)
+saga3d: misa (perro aulló en la misa de Navidad; aullido de lobos AKC)
+saga3d: coyote (la veterinaria: esto no es un perro)
+saga3d: galgo (alcanzó la moto del ladrón; récord 67 km/h AKC)
+saga3d: nariz (lo reconocieron por su huella de nariz; VCA)
+saga3d: rojo (no ve la pelota roja; AKC visión azul/amarillo)
+saga3d: abuelo (olió el azúcar baja del abuelo; AKC)
+saga3d: hospital (esperó 8 días afuera del hospital; Emory olor)
+saga3d: viral (lo vio en video viral de otra ciudad; microchip AVMA)
