@@ -1,0 +1,173 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;700;800&amp;display=swap">
+<style>#header-group,#footer-group,.shopify-section-group-header-group,.shopify-section-group-footer-group,header.shopify-section,footer{display:none!important}body{overflow-x:clip}#apapacho{display:block;width:100vw;margin-left:calc(50% - 50vw)}main h1:not(#x){display:none}</style>
+<div id="apapacho"><template shadowrootmode="open"><style>
+:host{display:block;color-scheme:light;text-align:left;--bg:light-dark(#ffffff,#0c1c1b);--ink:light-dark(#12302e,#e6f3f1);--soft:light-dark(#47615f,#a9c4c1);--teal:#146f6c;--mint:light-dark(#dff3ee,#12302e);--sand:light-dark(#f8e3b4,#4a3a18);--card:light-dark(#ffffff,#163a38);--line:light-dark(#bfdcd6,#2b5450);--go:#c9431f}
+*{box-sizing:border-box;min-width:0}
+.pg{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px)}h3{font-size:23px}p{margin:0;max-width:62ch;text-wrap:pretty}img{display:block;max-width:100%;height:auto}
+.band{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:26px;background:var(--go);color:#fff;font-weight:800;font-size:17px;text-decoration:none;text-align:center}
+.btn:hover{background:#b03815}:focus-visible{outline:3px solid #ffd35c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><div class="pg"><style>
+.hero{position:relative;background:var(--teal);color:#fff;overflow:hidden}
+.hero .band{position:relative;z-index:1;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:26px}
+.marca{display:flex;align-items:center;gap:11px;margin-bottom:clamp(30px,6vw,72px);font:600 21px/1 Fredoka,sans-serif}
+.marca span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;flex:none}.marca img{width:29px}
+.marca a{margin-left:auto;color:#fff;font:800 16px/44px Nunito,sans-serif;text-decoration:none;white-space:nowrap;padding:0 16px;border-radius:22px;background:#0f4644}
+.hero h1{font-size:clamp(39px,6.2vw,58px);max-width:11.5em}
+.hero p{margin:16px 0 24px;font-size:18px;max-width:34em}
+.foto{width:100%;height:clamp(270px,66vw,420px);object-fit:cover;object-position:100% 60%}
+@media(min-width:860px){.foto{position:absolute;inset:0;height:100%;object-position:100% 72%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#146f6c 20%,rgb(20 111 108/.82) 37%,rgb(20 111 108/0) 53%)}.hero .band{padding-bottom:clamp(90px,11vw,150px)}.hero h1,.hero p{max-width:min(46vw,560px)}}
+</style>
+<header class="hero">
+  <div class="band"><div class="in">
+    <div class="marca"><span><img src="https://cdn.shopify.com/s/files/1/0836/7875/7091/files/apapacho-marca.png" alt="" width="29" height="26"></span>Apapacho<a href="#cajita">Cajita de premios</a></div>
+    <h1>Tu perro no es malo. Nadie le ha explicado.</h1>
+    <p>Trabajamos de manera respetuosa y 100% perronalizada, y también te enseñamos a ti. Estamos en San Miguel Teotongo y alrededores, Ciudad de México.</p>
+    <a class="btn" href="#cuentanos">Cuéntanos de tu perro</a>
+  </div></div>
+  <img class="foto" src="https://cdn.shopify.com/s/files/1/0836/7875/7091/files/apapacho-hero.jpg" width="1800" height="1000" alt="Una mujer pasea a su perro con la correa floja junto a un entrenador que saluda">
+</header>
+
+<style>
+.dos{display:grid;gap:28px clamp(28px,5vw,72px)}@media(min-width:860px){.dos{grid-template-columns:1.15fr .85fr;align-items:center}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0;padding:0;border:0}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:block;padding:10px 17px;min-height:46px;border:2px solid var(--line);border-radius:23px;font-weight:700;background:var(--card)}
+.chips input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}.chips input:focus-visible+span{outline:3px solid #ffd35c;outline-offset:2px}
+.campos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.campos label{font-weight:800;font-size:16px}
+.campos input{display:block;width:100%;min-height:50px;margin-top:5px;padding:0 15px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:16px Nunito,sans-serif}
+.chat{background:#d9efe6 radial-gradient(circle at 12px 12px,#c3e2d6 2px,#0000 3px) 0 0/28px 28px;border-radius:26px;padding:22px 18px;color:#12302e;display:grid;gap:14px}
+.chat p{justify-self:end;max-width:88%;background:#fff;border-radius:18px 18px 4px 18px;padding:12px 16px;box-shadow:0 2px 5px rgb(18 48 46/.16)}
+.chat .btn{width:100%}.chat small{font-size:14px;text-align:center}
+</style>
+<main>
+<section class="band" id="cuentanos"><div class="in dos">
+  <div>
+    <h2>¿Qué hace tu perro?</h2>
+    <fieldset class="chips" id="chips"><legend style="padding:0 0 14px">Marca todo lo que le pasa y armamos el mensaje por ti.</legend></fieldset>
+    <div class="campos">
+      <label for="nombre">¿Cómo se llama?<input id="nombre" autocomplete="off" placeholder="Firulais" maxlength="30"></label>
+      <label for="colonia">¿En qué colonia viven?<input id="colonia" autocomplete="off" placeholder="San Miguel Teotongo" maxlength="50"></label>
+    </div>
+  </div>
+  <div class="chat" aria-live="polite">
+    <p id="mensaje">Hola, vi su página. Quiero platicarles de mi perro. ¿Cómo empezamos?</p>
+    <a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/525517230036?text=Hola%2C%20vi%20su%20p%C3%A1gina.%20Quiero%20platicarles%20de%20mi%20perro.%20%C2%BFC%C3%B3mo%20empezamos%3F">Enviar por WhatsApp</a>
+    <small>O escríbenos directo al <b>55 1723 0036</b></small>
+  </div>
+</div></section>
+
+<style>
+.como{background:var(--mint)}
+.pasos{display:grid;gap:clamp(34px,5vw,60px);margin-top:clamp(26px,4vw,44px)}
+@media(min-width:860px){.pasos{grid-template-columns:1.25fr 1fr;column-gap:72px}.pasos>:first-child{grid-row:span 2}}
+.pasos h3{margin-bottom:8px}
+.eto{background:var(--card);border-radius:22px;padding:22px;margin-top:20px}
+.eto b{font:600 20px Fredoka,sans-serif}.eto small{display:block;color:var(--soft);font-size:14px;margin-bottom:14px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;font-size:16px;margin-top:13px}
+.fila i{grid-column:1/-1;height:14px;border-radius:7px;background:var(--line);overflow:hidden}.fila i::before{content:"";display:block;height:100%;width:var(--w);border-radius:7px;background:#1d8a86}.fila.x i::before{background:#f0694a}
+.fila em{font-style:normal;font-weight:800}
+.clases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:18px;max-width:380px}
+.clases span{aspect-ratio:1;border-radius:50%;background:#1d8a86;color:#fff;display:grid;place-items:center;font:600 21px Fredoka,sans-serif}
+</style>
+<section class="band como" id="como"><div class="in">
+  <h2>Primero lo conocemos. Luego le enseñamos.</h2>
+  <div class="pasos">
+    <div>
+      <h3>Hacemos su etograma</h3>
+      <p>Es un registro de lo que hace tu perro, cuándo lo hace y cuál es el problema principal. De ahí sale su plan.</p>
+      <div class="eto"><b>Etograma de Canela</b><small>Ejemplo, no es un perro real</small>
+        <div class="fila x"><span>Jala al ver otro perro</span><em>9 de 10 paseos</em><i style="--w:90%"></i></div>
+        <div class="fila"><span>Ladra cuando tocan la puerta</span><em>6 de 10 veces</em><i style="--w:60%"></i></div>
+        <div class="fila"><span>Voltea cuando le hablas</span><em>3 de 10 veces</em><i style="--w:30%"></i></div>
+      </div>
+    </div>
+    <div>
+      <h3>Diez clases, cada una con su tema</h3>
+      <p>El paquete normal es de 10 clases. El tema de cada una depende de lo que necesita tu perro.</p>
+      <div class="clases" id="clases" aria-hidden="true"></div>
+    </div>
+    <div>
+      <h3>Él aprende y tú también</h3>
+      <p>Te enseñamos qué hacer en casa y en la calle, sin gritos ni jalones, y te mandamos su avance por WhatsApp.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tres{background:var(--teal);color:#fff;padding-bottom:0}
+.tres .in{display:grid;gap:26px;align-items:end}@media(min-width:760px){.tres .in{grid-template-columns:.9fr 1.1fr}.tres .txt{padding-bottom:clamp(44px,6vw,84px)}}
+.tres p{margin:14px 0 22px;font-size:18px}.tres h2{font-size:clamp(38px,6.4vw,64px)}
+.tres img{justify-self:center;margin-bottom:-6px}
+</style>
+<section class="band tres"><div class="in">
+  <div class="txt"><h2>Solo tres perros al día</h2><p>Así le damos su tiempo a cada uno. Si quieres empezar en enero, escríbenos y vemos qué horario queda libre.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/525517230036?text=Hola%2C%20quiero%20empezar%20el%20entrenamiento%20de%20mi%20perro%20en%20enero.%20%C2%BFQu%C3%A9%20horarios%20tienen%20libres%3F">Preguntar por horarios</a></div>
+  <img src="https://cdn.shopify.com/s/files/1/0836/7875/7091/files/apapacho-tres.webp" width="1200" height="590" alt="Tres perros sentados y contentos">
+</div></section>
+
+<style>
+.caja{background:var(--sand)}.caja img{border-radius:24px;width:100%}
+.caja ul{margin:18px 0;padding-left:1.15em}.caja li{padding:2px 0}
+.precios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 16px}
+.precios a{display:grid;gap:2px;padding:16px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;border:2px solid #0000}.precios a:hover{border-color:var(--go)}
+.precios b{font:600 clamp(36px,8vw,50px)/1 Fredoka,sans-serif}.precios span:last-child{color:light-dark(#b03815,#ffb39c);text-decoration:underline;text-underline-offset:4px}
+</style>
+<section class="band caja" id="cajita"><div class="in dos">
+  <img src="https://cdn.shopify.com/s/files/1/0836/7875/7091/files/apapacho-cajita.jpg" width="958" height="718" alt="Una perrita con gorro navideño junto a la cajita abierta con premios y un juguete">
+  <div>
+    <h2 id="tcaja">Cajita de premios para tu perro</h2>
+    <ul><li>Orejas de res, pezuñas, patitas de pollo y pulmón de res</li><li>Un juguete</li><li>Todo natural, deshidratado y sin conservadores</li></ul>
+    <div class="precios">
+      <a target="_blank" rel="noopener" href="https://wa.me/525517230036?text=Hola%2C%20quiero%20una%20cajita%20chica%20de%20premios%20para%20mi%20perro."><span>Chica</span><b>$100</b><span>Pedir por WhatsApp</span></a>
+      <a target="_blank" rel="noopener" href="https://wa.me/525517230036?text=Hola%2C%20quiero%20una%20cajita%20grande%20de%20premios%20para%20mi%20perro."><span>Grande</span><b>$200</b><span>Pedir por WhatsApp</span></a>
+    </div>
+    <p style="font-size:16px">Dale sus premios siempre con supervisión.</p>
+  </div>
+</div></section>
+
+<style>
+.faq{display:grid;gap:22px clamp(28px,5vw,72px)}@media(min-width:860px){.faq{grid-template-columns:.8fr 1.2fr}}
+details{border-bottom:2px solid var(--line)}summary{cursor:pointer;list-style:none;padding:17px 40px 17px 0;font:600 20px/1.25 Fredoka,sans-serif;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:11px;font-size:28px;color:light-dark(#146f6c,#7fd8cd)}details[open] summary::after{content:"–"}details p{padding-bottom:20px}
+footer{background:#0f4644;color:#fff}footer .in{display:grid;gap:20px;justify-items:start;padding-bottom:84px}footer b{font:600 clamp(34px,8vw,54px)/1 Fredoka,sans-serif}
+.fijo{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 6px 20px rgb(0 0 0/.3)}@media(min-width:860px){.fijo{display:none}footer .in{padding-bottom:0}}
+</style>
+<section class="band"><div class="in faq">
+  <h2>Lo que nos preguntan</h2>
+  <div>
+    <details open><summary>¿Dónde trabajan?</summary><p>En San Miguel Teotongo y alrededores, en la Ciudad de México. Dinos tu colonia y te confirmamos si llegamos.</p></details>
+    <details><summary>¿Usan gritos o castigos?</summary><p>No. Trabajamos de manera respetuosa: le mostramos qué sí queremos que haga, a su ritmo.</p></details>
+    <details><summary>¿Cuántas clases son?</summary><p>El paquete normal es de 10 clases, más el etograma del principio.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Cuéntanos qué hace tu perro y te damos el precio por WhatsApp antes de empezar.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <p style="font-size:19px">Apapacho entrenadores caninos. San Miguel Teotongo y alrededores, CDMX.</p>
+  <b>55 1723 0036</b>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/525517230036">Abrir WhatsApp</a>
+  <p style="font-size:16px">También nos encuentras en Facebook como Apapacho entrenadores caninos.</p>
+</div></footer>
+<a class="btn fijo" id="fijo" href="#cuentanos">Cuéntanos de tu perro</a></div></template></div>
+<script>(function(){var h=document.getElementById('apapacho'),t=h&&h.querySelector('template');if(t&&!h.shadowRoot){h.attachShadow({mode:'open'}).appendChild(t.content);t.remove()}var f=function(){h.style.marginTop='0';h.style.marginTop=-(h.getBoundingClientRect().top+scrollY)+'px'};f();addEventListener('load',f);addEventListener('resize',f)})();{
+const R=document.getElementById('apapacho').shadowRoot,$=i=>R.getElementById(i),TEL='525517230036';
+const COSAS=[['jala','Jala la correa','jala la correa'],['juego','Muerde cuando juega','muerde cuando juega'],['rompe','Rompe cosas','rompe cosas'],['ladra','Ladra mucho','ladra mucho'],['solo','Llora si se queda solo','llora cuando se queda solo'],['celos','Se pone celoso','se pone celoso'],['caso','No me hace caso','no me hace caso'],['miedo','Le dan miedo los cohetes','les tiene miedo a los cohetes']];
+$('chips').insertAdjacentHTML('beforeend',COSAS.map(c=>`<label><input type="checkbox" id="c-${c[0]}"><span>${c[1]}</span></label>`).join(''));
+$('clases').innerHTML=Array.from({length:10},(_,i)=>`<span>${i+1}</span>`).join('');
+const une=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+function arma(){
+  const h=COSAS.filter(c=>$('c-'+c[0]).checked).map(c=>c[2]),n=$('nombre').value.trim(),z=$('colonia').value.trim();
+  const t='Hola, vi su página. '+(h.length?`Mi perro${n?' '+n:''} ${une(h)}.`:n?`Mi perro se llama ${n} y quiero platicarles de él.`:'Quiero platicarles de mi perro.')+(z?` Vivimos en ${z}.`:'')+' ¿Cómo empezamos?';
+  $('mensaje').textContent=t;$('enviar').href=`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
+}
+$('cuentanos').addEventListener('input',arma);$('cuentanos').addEventListener('change',arma);arma();
+const hoy=new Date();if(hoy<new Date(2027,0,7))$('tcaja').textContent='Cajita de Reyes para tu perro, antes del 6 de enero';
+const ve=new Set,mira=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?ve.add(x.target):ve.delete(x.target));$('fijo').style.visibility=ve.size?'hidden':'visible'},{threshold:.12});mira.observe($('cuentanos'));mira.observe(R.querySelector('.hero'));
+R.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'})}));
+}</script>
