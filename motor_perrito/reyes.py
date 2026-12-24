@@ -43,3 +43,11 @@ def calle(c,dia=0):
     if not dia: c.drawPath(poli([(572,-930),(654,-930),(900,120),(330,120)]),skia.Paint(AntiAlias=True,Shader=lin((0,-930),(0,120),[col('#fff0b8',.40),col('#fff0b8',.02)]))); c.drawCircle(613,-926,60,skia.Paint(AntiAlias=True,Shader=rad((613,-926),60,[col('#fff6d0',.9),col('#fff6d0',0)])))
 FO.TODOS['calle']=lambda c: calle(c,0); FO.TODOS['calle_dia']=lambda c: calle(c,1)
 def en_hocico(f,y=66,s=.9): return lambda c: (c.save(),c.translate(0,y),c.scale(s,s),f(c),c.restore())
+# ---------- el perro entrenador
+def silbato(c): # colgado del cuello, va en f= o después del perro: (0,0)=pecho
+    c.drawPath(suave([(-52,-62),(-20,-6),(0,8),(20,-6),(52,-62)],False,.5),tra(BOR,11)); c.drawPath(suave([(-52,-62),(-20,-6),(0,8),(20,-6),(52,-62)],False,.5),tra('#ffe14a',6)); P(c,une(eli(0,34,22,22),caja(-4,14,46,18,6)),'#c9d3de',5,(-5,-6)); c.drawCircle(0,34,8,rel('#2b2f45'))
+def gorra(co='#f0694a'): return lambda c:(P(c,suave([(-86,-74),(-66,-128),(0,-150),(66,-128),(86,-74),(0,-92)],True,.45),co,6,(-7,-8)),P(c,suave([(-92,-78),(-40,-98),(40,-98),(92,-78),(60,-58),(0,-66),(-60,-58)],True,.4),osc(co,.82),5),c.drawCircle(0,-150,9,rel(osc(co,.7))))
+def sentada(d,q,x,y,s=1.0,emo='normal',puf='#8d63d6',**k):
+    """Persona sentada en un puf: medio cuerpo arriba y piernas al frente."""
+    c=d.c; e=GE.ELENCO[q]; P(c,caja(x-150*s,y-150*s,300*s,150*s,46*s),puf,7,(-9,-10)); c.save(); c.clipRect(skia.Rect.MakeLTRB(-1200,-1800,1200,y-138*s)); d.gente(q,x,y+92*s,s,emo,**k); c.restore()
+    for l in(-1,1): P(c,cap((x+l*34*s,y-132*s),(x+l*40*s,y-22*s),31*s,25*s),e['pant'],5.5); P(c,suave([(x+l*40*s-28*s,y-6*s),(x+l*40*s-26*s,y-34*s),(x+l*40*s+26*s,y-34*s),(x+l*40*s+30*s,y-6*s)],True,.35),e['zap'],5)
